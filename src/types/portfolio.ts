@@ -12,6 +12,7 @@ export interface Project {
   techStack: string[];
   githubUrl: string;
   liveUrl?: string;
+  imageUrl?: string;
   featured?: boolean;
   /** Optional GitHub sync metadata preserved separately from curated copy */
   githubRepoId?: number;

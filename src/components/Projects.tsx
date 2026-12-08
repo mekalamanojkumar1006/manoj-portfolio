@@ -135,7 +135,7 @@ export const Projects: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono">
             <span className="inline-flex items-center gap-1.5 text-[#F8FAFC]">
-              {syncMeta.status === 'synced' ? (
+              {syncMeta.status === 'synced' || syncMeta.status === 'snapshot' ? (
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               ) : syncMeta.status === 'error' || syncMeta.status === 'rate_limited' ? (
                 <AlertCircle className="w-3.5 h-3.5 text-[#FF6B4A]" />
@@ -145,7 +145,9 @@ export const Projects: React.FC = () => {
               <span>
                 GitHub Sync:{' '}
                 <strong className="text-[#FBBF24] capitalize">
-                  {syncMeta.status.replace('_', ' ')}
+                  {syncMeta.status === 'snapshot'
+                    ? 'Scheduled Snapshot'
+                    : syncMeta.status.replace('_', ' ')}
                 </strong>
               </span>
             </span>
@@ -171,7 +173,7 @@ export const Projects: React.FC = () => {
               className="px-3 py-1.5 rounded-xl bg-[#261E35] hover:bg-[#FF6B4A]/20 border border-[#F59E0B]/30 hover:border-[#FF6B4A] text-xs font-mono text-[#FBBF24] inline-flex items-center gap-1.5 transition-colors disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
-              <span>{isSyncing ? 'Syncing...' : 'Sync Now'}</span>
+              <span>{isSyncing ? 'Refreshing...' : 'Refresh GitHub'}</span>
             </button>
 
             <button
@@ -360,6 +362,7 @@ export const Projects: React.FC = () => {
                 delay: cappedStagger(idx, 0.04, 0.24),
                 ease: EASE_OUT_EXPO,
               }}
+              data-project-category={project.category}
               className="h-full flex"
             >
               <TiltCard3D className="w-full h-full bg-[#1A1724]/80 p-6 border border-[#261E35] hover:border-[#FF6B4A]/50 flex flex-col justify-between group">
@@ -402,6 +405,18 @@ export const Projects: React.FC = () => {
                       )}
                     </div>
                   </div>
+
+                  {/* Optional Custom Project Preview Image */}
+                  {project.imageUrl && (
+                    <div className="mb-3 rounded-xl overflow-hidden border border-[#261E35] bg-[#0D0B12] h-36">
+                      <img
+                        src={project.imageUrl}
+                        alt={project.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
 
                   {/* Title */}
                   <h3 className="text-lg font-bold text-[#F8FAFC] group-hover:text-[#FF6B4A] transition-colors mb-2 min-h-13 line-clamp-2">

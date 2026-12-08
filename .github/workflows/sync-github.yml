@@ -1,0 +1,48 @@
+name: Scheduled GitHub Repository Sync
+
+on:
+  schedule:
+    # Run automatically every 6 hours (UTC)
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-portfolio-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-repositories:
+    name: Sync Eligible Public Repositories
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Run GitHub repository sync script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync:github
+
+      - name: Commit and push updated snapshot if changed
+        run: |
+          if git diff --quiet -- public/data/github-sync.json; then
+            echo "No snapshot changes detected. Skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/github-sync.json
+          git commit -m "chore(sync): update GitHub repository snapshot"
+          git push origin main

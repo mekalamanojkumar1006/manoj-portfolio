@@ -12,9 +12,7 @@ import { SectionConnector } from './components/SectionConnector';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { LoadingScreen } from './components/LoadingScreen';
-import { StarParticleCursor } from './components/StarParticleCursor';
-import { SectionRevealContainer } from './components/scroll-nav/SectionRevealContainer';
-import { ScrollNextNavigation } from './components/scroll-nav/ScrollNextNavigation';
+import { BubbleParticleCursor } from './components/BubbleParticleCursor';
 import { MotionProvider, useMotionPreference } from './context/MotionContext';
 import { ToastProvider } from './context/ToastContext';
 
@@ -53,44 +51,28 @@ function PortfolioShell() {
             <LazyStarfieldBackground motionEnabled={motionEnabled} />
           </Suspense>
 
-          {/* Interactive Color Star Particle Cursor Trail (sits between ambient backdrop z-0 and UI z-10) */}
-          <StarParticleCursor enabled={motionEnabled} />
+          {/* Interactive Bubbles Cursor Trail (sits between ambient backdrop z-0 and UI z-10) */}
+          <BubbleParticleCursor enabled={motionEnabled} />
 
           {/* Main Layout */}
           <Navbar motionEnabled={motionEnabled} toggleMotion={toggleMotion} />
 
           <main className="relative z-10">
             <Hero motionEnabled={motionEnabled} />
-            <SectionRevealContainer>
-              <About />
-            </SectionRevealContainer>
+            <About />
             <div className="py-12">
-              <SectionRevealContainer>
-                <Skills />
-              </SectionRevealContainer>
+              <Skills />
               <SectionConnector />
-              <SectionRevealContainer>
-                <Experience />
-              </SectionRevealContainer>
+              <Experience />
               <SectionConnector />
-              <SectionRevealContainer>
-                <Projects />
-              </SectionRevealContainer>
+              <Projects />
               <SectionConnector />
-              <SectionRevealContainer>
-                <Certifications />
-              </SectionRevealContainer>
+              <Certifications />
               <SectionConnector />
-              <SectionRevealContainer>
-                <Services />
-              </SectionRevealContainer>
+              <Services />
             </div>
-            <SectionRevealContainer>
-              <Contact />
-            </SectionRevealContainer>
+            <Contact />
           </main>
-
-          <ScrollNextNavigation />
 
           <Footer />
         </div>

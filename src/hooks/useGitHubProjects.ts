@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PROJECTS } from '../data/portfolioData';
 import { Project } from '../types/portfolio';
 import {
@@ -12,6 +12,7 @@ import {
   isCacheFresh,
   loadCachedSyncSnapshot,
   loadProjectOverrides,
+  loadStaticSnapshot,
   loadSyncSettings,
   mergePortfolioProjects,
   saveCachedSyncSnapshot,
@@ -24,6 +25,7 @@ const INITIAL_META: GitHubSyncMetadata = {
   lastSyncedAt: null,
   importedCount: 0,
   updatedCount: 0,
+  missingCount: 0,
   totalFetchedRepos: 0,
   etag: null,
   rateLimitResetAt: null,
@@ -34,6 +36,9 @@ export function useGitHubProjects() {
   const cached = useMemo(() => loadCachedSyncSnapshot(), []);
 
   const [repos, setRepos] = useState<GitHubRepoRecord[]>(() => cached?.repos ?? []);
+  const [missingRepos, setMissingRepos] = useState<GitHubRepoRecord[]>(
+    () => cached?.missingRepos ?? []
+  );
   const [knownRepoIds, setKnownRepoIds] = useState<number[]>(() => cached?.knownRepoIds ?? []);
   const [settings, setSettings] = useState<SyncFilterSettings>(() => loadSyncSettings());
   const [overrides, setOverrides] = useState<ProjectOverrides>(() => loadProjectOverrides());
@@ -47,29 +52,45 @@ export function useGitHubProjects() {
       : INITIAL_META
   );
 
+  const syncingRef = useRef(false);
+
   const merged = useMemo(
-    () => mergePortfolioProjects(PROJECTS, repos, knownRepoIds, settings, overrides),
-    [repos, knownRepoIds, settings, overrides]
+    () =>
+      mergePortfolioProjects(
+        PROJECTS,
+        repos,
+        knownRepoIds,
+        settings,
+        overrides,
+        missingRepos
+      ),
+    [repos, knownRepoIds, settings, overrides, missingRepos]
   );
 
+  // Exclude user-hidden projects AND auto-hide missing non-curated repos from public grid
   const visibleProjects = useMemo(() => {
     const hiddenSet = new Set(overrides.hiddenProjectIds);
-    return merged.projects.filter((proj) => !hiddenSet.has(proj.id));
+    return merged.projects.filter(
+      (proj) => !hiddenSet.has(proj.id) && !(proj.sourceMissing && !proj.isCurated)
+    );
   }, [merged.projects, overrides.hiddenProjectIds]);
 
   const syncNow = useCallback(
     async (
-      force = false
+      force = false,
+      seedRepos?: GitHubRepoRecord[],
+      seedMissing?: GitHubRepoRecord[]
     ): Promise<{
       ok: boolean;
       importedCount: number;
       updatedCount: number;
       errorMessage?: string;
     }> => {
-      if (syncMeta.status === 'syncing') {
+      if (syncingRef.current) {
         return { ok: false, importedCount: 0, updatedCount: 0 };
       }
 
+      syncingRef.current = true;
       setSyncMeta((prev) => ({
         ...prev,
         status: 'syncing',
@@ -81,13 +102,32 @@ export function useGitHubProjects() {
           etag: force ? null : syncMeta.etag,
         });
 
-        const nextRepos = result.notModified ? repos : result.repos;
+        const baseRepos = seedRepos ?? repos;
+        const baseMissing = seedMissing ?? missingRepos;
+        const nextRepos = result.notModified ? baseRepos : result.repos;
+
+        // Detect repos missing from a complete live response without deleting curated copy
+        const activeIds = new Set(nextRepos.map((r) => r.id));
+        const nextMissing = result.notModified
+          ? baseMissing
+          : [
+              ...baseMissing.filter((m) => !activeIds.has(m.id)),
+              ...baseRepos
+                .filter((prev) => !activeIds.has(prev.id))
+                .map((prev) => ({
+                  ...prev,
+                  sourceStatus: 'missing' as const,
+                  missingSince: prev.missingSince ?? new Date().toISOString(),
+                })),
+            ];
+
         const mergeOutcome = mergePortfolioProjects(
           PROJECTS,
           nextRepos,
           knownRepoIds,
           settings,
-          overrides
+          overrides,
+          nextMissing
         );
 
         const nextMeta: GitHubSyncMetadata = {
@@ -95,6 +135,7 @@ export function useGitHubProjects() {
           lastSyncedAt: new Date().toISOString(),
           importedCount: result.notModified ? 0 : mergeOutcome.importedCount,
           updatedCount: result.notModified ? 0 : mergeOutcome.updatedCount,
+          missingCount: nextMissing.length,
           totalFetchedRepos: nextRepos.length,
           etag: result.etag ?? syncMeta.etag,
           rateLimitResetAt: result.rateLimitResetAt,
@@ -102,11 +143,13 @@ export function useGitHubProjects() {
         };
 
         setRepos(nextRepos);
+        setMissingRepos(nextMissing);
         setKnownRepoIds(mergeOutcome.knownRepoIds);
         setSyncMeta(nextMeta);
 
         saveCachedSyncSnapshot({
           repos: nextRepos,
+          missingRepos: nextMissing,
           knownRepoIds: mergeOutcome.knownRepoIds,
           metadata: nextMeta,
         });
@@ -121,7 +164,7 @@ export function useGitHubProjects() {
         const isRateLimit = typedErr.code === 'RATE_LIMIT';
         const message =
           typedErr.message ||
-          'Unable to reach GitHub right now. Showing curated and cached projects.';
+          'Unable to reach GitHub right now. Showing snapshot and curated projects.';
         setSyncMeta((prev) => ({
           ...prev,
           status: isRateLimit ? 'rate_limited' : 'error',
@@ -134,17 +177,63 @@ export function useGitHubProjects() {
           updatedCount: 0,
           errorMessage: message,
         };
+      } finally {
+        syncingRef.current = false;
       }
     },
-    [syncMeta.status, syncMeta.etag, repos, knownRepoIds, settings, overrides]
+    [syncMeta.etag, repos, missingRepos, knownRepoIds, settings, overrides]
   );
 
-  // Automatic initial refresh when cache is absent or expired
+  // Hydrate from scheduled static /data/github-sync.json first; refresh on visit if > 6 hours old
   useEffect(() => {
-    if (!isCacheFresh(cached?.metadata.lastSyncedAt ?? null)) {
-      void syncNow(false);
-    }
-    // Run once on mount based on initial cache freshness
+    let cancelled = false;
+
+    const bootstrap = async () => {
+      const staticSnapshot = await loadStaticSnapshot();
+      if (cancelled) return;
+
+      let newestTimestamp = cached?.metadata.lastSyncedAt ?? null;
+      let activeRepos = cached?.repos ?? [];
+      let activeMissing = cached?.missingRepos ?? [];
+
+      if (staticSnapshot) {
+        const staticTs = Date.parse(staticSnapshot.generatedAt);
+        const cachedTs = newestTimestamp ? Date.parse(newestTimestamp) : 0;
+
+        if (!cached || staticTs >= cachedTs || activeRepos.length === 0) {
+          activeRepos = staticSnapshot.repositories;
+          activeMissing = staticSnapshot.missingRepositories ?? [];
+          newestTimestamp = staticSnapshot.generatedAt;
+
+          const snapIds = activeRepos.map((r) => r.id);
+          setRepos(activeRepos);
+          setMissingRepos(activeMissing);
+          setKnownRepoIds(snapIds);
+          setSyncMeta({
+            status: 'snapshot',
+            lastSyncedAt: staticSnapshot.generatedAt,
+            importedCount: staticSnapshot.stats?.addedCount ?? 0,
+            updatedCount: staticSnapshot.stats?.updatedCount ?? activeRepos.length,
+            missingCount: activeMissing.length,
+            totalFetchedRepos: activeRepos.length,
+            etag: cached?.metadata.etag ?? null,
+            rateLimitResetAt: null,
+            errorMessage: null,
+          });
+        }
+      }
+
+      // Automatic refresh-on-visit when last snapshot/cache sync is older than 6 hours
+      if (!isCacheFresh(newestTimestamp)) {
+        await syncNow(false, activeRepos, activeMissing);
+      }
+    };
+
+    void bootstrap();
+    return () => {
+      cancelled = true;
+    };
+    // Run initial hydration once on mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

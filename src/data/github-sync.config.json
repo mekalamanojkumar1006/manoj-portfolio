@@ -1,0 +1,35 @@
+{
+  "username": "mekalamanojkumar1006",
+  "syncIntervalHours": 6,
+  "filters": {
+    "excludeForks": true,
+    "excludeArchived": true,
+    "excludeEmpty": true
+  },
+  "curatedRepoIdToProjectId": {
+    "1464090585": "civicsaarthi-ai",
+    "1404062390": "ai-travel-guide-nxtwave",
+    "1352041735": "routecj-logistics",
+    "1301327681": "quantum-annealing-drug-discovery",
+    "1373999476": "payguard-razorpay",
+    "1352026948": "novatask-ai",
+    "1352013648": "lumina-design-hub",
+    "1352008602": "pulmoai-diagnostics",
+    "1297240163": "skillbridge-ai",
+    "1168352105": "ai-pneumonia-detection",
+    "1235612714": "tailorher-application",
+    "1235577625": "college-navigation-cutm",
+    "1177684494": "formflow",
+    "1169170277": "retail-management-system",
+    "1291088735": "cosmic-escape",
+    "1342623288": "r-data-analyst-repo",
+    "1330735742": "android-practice-projects"
+  },
+  "curatedRepoAliases": {
+    "r-data-analyst-repo": "r-data-analyst-internship",
+    "android-practice-projects": "android_practice_plr"
+  },
+  "hiddenRepoIds": [],
+  "featuredRepoIds": [],
+  "manualOverrides": {}
+}

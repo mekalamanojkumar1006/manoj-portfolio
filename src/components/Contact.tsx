@@ -337,7 +337,7 @@ export const Contact: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="contact-name" className="block text-xs font-mono text-[#FBBF24] mb-1.5">
-                      Your Name *
+                      Your Name
                     </label>
                     <input
                       id="contact-name"
@@ -349,7 +349,7 @@ export const Contact: React.FC = () => {
                         setFormData({ ...formData, name: e.target.value });
                         if (errors.name) setErrors({ ...errors, name: undefined });
                       }}
-                      placeholder="Jane Doe"
+                      placeholder="Your Name"
                       className={`w-full px-4 py-2.5 rounded-xl text-sm bg-[#0D0B12] border text-[#F8FAFC] placeholder-slate-500 focus:outline-none transition-colors ${
                         errors.name
                           ? 'border-[#FF6B4A] focus:border-[#FF6B4A]'
@@ -365,7 +365,7 @@ export const Contact: React.FC = () => {
                   </div>
                   <div>
                     <label htmlFor="contact-email" className="block text-xs font-mono text-[#FBBF24] mb-1.5">
-                      Your Email *
+                      Your Email
                     </label>
                     <input
                       id="contact-email"
@@ -377,7 +377,7 @@ export const Contact: React.FC = () => {
                         setFormData({ ...formData, email: e.target.value });
                         if (errors.email) setErrors({ ...errors, email: undefined });
                       }}
-                      placeholder="jane@example.com"
+                      placeholder="Your Email"
                       className={`w-full px-4 py-2.5 rounded-xl text-sm bg-[#0D0B12] border text-[#F8FAFC] placeholder-slate-500 focus:outline-none transition-colors ${
                         errors.email
                           ? 'border-[#FF6B4A] focus:border-[#FF6B4A]'

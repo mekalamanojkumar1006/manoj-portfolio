@@ -1,7 +1,11 @@
+import syncConfig from '../data/github-sync.config.json';
 import { Project, ProjectCategory } from '../types/portfolio';
 
-export const GITHUB_USERNAME = 'mekalamanojkumar1006';
+export const GITHUB_USERNAME = syncConfig.username || 'mekalamanojkumar1006';
 export const GITHUB_REPOS_API = `https://api.github.com/users/${GITHUB_USERNAME}/repos`;
+export const STATIC_SNAPSHOT_URL = '/data/github-sync.json';
+export const SYNC_INTERVAL_HOURS = syncConfig.syncIntervalHours || 6;
+export const SYNC_INTERVAL_MS = SYNC_INTERVAL_HOURS * 60 * 60 * 1000;
 
 export interface GitHubRepoRecord {
   id: number;
@@ -30,12 +34,42 @@ export interface GitHubRepoRecord {
   owner?: {
     login?: string;
   };
+  sourceStatus?: 'active' | 'missing';
+  missingSince?: string;
+}
+
+export interface StaticGitHubSnapshot {
+  schemaVersion: number;
+  username: string;
+  syncIntervalHours?: number;
+  generatedAt: string;
+  filters?: SyncFilterSettings;
+  repositories: GitHubRepoRecord[];
+  missingRepositories?: GitHubRepoRecord[];
+  stats?: {
+    totalRepositories: number;
+    addedCount: number;
+    updatedCount: number;
+    renamedCount?: number;
+    missingCount?: number;
+    rateLimitRemaining?: number | null;
+  };
 }
 
 export interface SyncFilterSettings {
   excludeForks: boolean;
   excludeArchived: boolean;
   excludeEmpty: boolean;
+}
+
+export interface TrackedManualOverride {
+  title?: string;
+  description?: string;
+  imageUrl?: string;
+  featured?: boolean;
+  techStack?: string[];
+  liveUrl?: string;
+  category?: ProjectCategory;
 }
 
 export interface ProjectOverrides {
@@ -47,6 +81,7 @@ export interface ProjectOverrides {
 export type SyncStatusKind =
   | 'idle'
   | 'syncing'
+  | 'snapshot'
   | 'synced'
   | 'cached'
   | 'rate_limited'
@@ -57,6 +92,7 @@ export interface GitHubSyncMetadata {
   lastSyncedAt: string | null;
   importedCount: number;
   updatedCount: number;
+  missingCount: number;
   totalFetchedRepos: number;
   etag: string | null;
   rateLimitResetAt: string | null;
@@ -65,6 +101,7 @@ export interface GitHubSyncMetadata {
 
 export interface GitHubSyncSnapshot {
   repos: GitHubRepoRecord[];
+  missingRepos?: GitHubRepoRecord[];
   knownRepoIds: number[];
   metadata: GitHubSyncMetadata;
 }
@@ -72,18 +109,38 @@ export interface GitHubSyncSnapshot {
 const SYNC_CACHE_KEY = 'portfolio.github.sync.v1';
 const OVERRIDES_STORAGE_KEY = 'portfolio.github.overrides.v1';
 const SETTINGS_STORAGE_KEY = 'portfolio.github.settings.v1';
-const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
-/** Known curated project ID -> GitHub repository slug aliases */
-const CURATED_REPO_ALIASES: Record<string, string> = {
-  'r-data-analyst-repo': 'r-data-analyst-internship',
-  'android-practice-projects': 'android_practice_plr',
-};
+const CURATED_REPO_ID_TO_PROJECT_ID: Record<number, string> = Object.fromEntries(
+  Object.entries(syncConfig.curatedRepoIdToProjectId ?? {}).map(([repoId, projId]) => [
+    Number(repoId),
+    String(projId),
+  ])
+);
+
+const PROJECT_ID_TO_CURATED_REPO_ID: Record<string, number> = Object.fromEntries(
+  Object.entries(CURATED_REPO_ID_TO_PROJECT_ID).map(([repoId, projId]) => [
+    projId,
+    Number(repoId),
+  ])
+);
+
+const CURATED_REPO_ALIASES: Record<string, string> =
+  syncConfig.curatedRepoAliases ?? {
+    'r-data-analyst-repo': 'r-data-analyst-internship',
+    'android-practice-projects': 'android_practice_plr',
+  };
+
+const TRACKED_HIDDEN_REPO_IDS = new Set<number>(syncConfig.hiddenRepoIds ?? []);
+const TRACKED_FEATURED_REPO_IDS = new Set<number>(syncConfig.featuredRepoIds ?? []);
+const TRACKED_MANUAL_OVERRIDES = (syncConfig.manualOverrides ?? {}) as Record<
+  string,
+  TrackedManualOverride
+>;
 
 export const DEFAULT_SYNC_SETTINGS: SyncFilterSettings = {
-  excludeForks: true,
-  excludeArchived: true,
-  excludeEmpty: true,
+  excludeForks: syncConfig.filters?.excludeForks ?? true,
+  excludeArchived: syncConfig.filters?.excludeArchived ?? true,
+  excludeEmpty: syncConfig.filters?.excludeEmpty ?? true,
 };
 
 export const DEFAULT_OVERRIDES: ProjectOverrides = {
@@ -178,6 +235,26 @@ export function isEligibleRepo(
   return true;
 }
 
+export async function loadStaticSnapshot(
+  fetchFn: typeof fetch = fetch
+): Promise<StaticGitHubSnapshot | null> {
+  try {
+    const response = await fetchFn(STATIC_SNAPSHOT_URL, {
+      method: 'GET',
+      cache: 'no-cache',
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) return null;
+    const parsed = (await response.json()) as StaticGitHubSnapshot;
+    if (!parsed || !Array.isArray(parsed.repositories) || !parsed.generatedAt) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchAllGitHubRepos(
   options: {
     username?: string;
@@ -235,7 +312,7 @@ export async function fetchAllGitHubRepos(
         const remaining = response.headers.get('X-RateLimit-Remaining');
         const err = new Error(
           remaining === '0'
-            ? 'GitHub API rate limit exceeded. Showing cached/curated projects.'
+            ? 'GitHub API rate limit exceeded. Showing snapshot/cached projects.'
             : `GitHub API returned status ${response.status}.`
         ) as Error & { code?: string; rateLimitResetAt?: string | null };
         err.code = 'RATE_LIMIT';
@@ -275,7 +352,6 @@ export async function fetchAllGitHubRepos(
   };
 
   if (options.fetchFn) {
-    // Allow isolated parallel unit tests without sharing module-level lock
     return runFetch();
   }
 
@@ -291,24 +367,29 @@ export interface MergeProjectsResult {
   projects: Project[];
   importedCount: number;
   updatedCount: number;
+  missingCount: number;
   knownRepoIds: number[];
 }
 
 /**
- * Merges curated portfolio projects with GitHub public repositories without
- * overwriting manually authored descriptions, custom ordering, or featured status.
+ * Merges manually curated portfolio projects with synced/snapshot GitHub repos.
+ * Uses stable numeric GitHub repo IDs first (supporting renames seamlessly),
+ * preserves curated descriptions/images/tags/order, and flags disappeared repos
+ * cleanly without deleting curated entries.
  */
 export function mergePortfolioProjects(
   curatedProjects: Project[],
   fetchedRepos: GitHubRepoRecord[],
   previouslyKnownRepoIds: number[],
   settings: SyncFilterSettings,
-  overrides: ProjectOverrides
+  overrides: ProjectOverrides,
+  missingRepos: GitHubRepoRecord[] = []
 ): MergeProjectsResult {
   const knownIdSet = new Set<number>(previouslyKnownRepoIds);
   const repoById = new Map<number, GitHubRepoRecord>();
   const repoBySlug = new Map<string, GitHubRepoRecord>();
   const repoByName = new Map<string, GitHubRepoRecord>();
+  const missingById = new Map<number, GitHubRepoRecord>();
 
   const eligibleRepos = fetchedRepos.filter((repo) => isEligibleRepo(repo, settings));
 
@@ -318,31 +399,51 @@ export function mergePortfolioProjects(
     repoByName.set(repo.name.toLowerCase(), repo);
   }
 
+  for (const missing of missingRepos) {
+    missingById.set(missing.id, missing);
+  }
+
   const matchedRepoIds = new Set<number>();
   let updatedCount = 0;
 
-  // 1. Preserve every curated project in its curated order and keep manual copy intact
+  // 1. Preserve every curated project in its curated display order
   const mergedCurated: Project[] = curatedProjects.map((curated) => {
+    const mappedRepoId = curated.githubRepoId ?? PROJECT_ID_TO_CURATED_REPO_ID[curated.id];
     const slug = extractGitHubSlug(curated.githubUrl);
     const aliasName = CURATED_REPO_ALIASES[curated.id];
 
     const matchedRepo =
-      (curated.githubRepoId ? repoById.get(curated.githubRepoId) : undefined) ??
+      (mappedRepoId ? repoById.get(mappedRepoId) : undefined) ??
       (slug ? repoBySlug.get(slug) : undefined) ??
       (aliasName ? repoByName.get(aliasName.toLowerCase()) : undefined);
 
-    const customDescription = overrides.customDescriptions[curated.id];
+    const matchedMissing = !matchedRepo && mappedRepoId ? missingById.get(mappedRepoId) : undefined;
+    const trackedOverride = mappedRepoId ? TRACKED_MANUAL_OVERRIDES[String(mappedRepoId)] : undefined;
+
+    const customDescription =
+      overrides.customDescriptions[curated.id] ?? trackedOverride?.description;
     const effectiveFeatured =
       overrides.featuredOverrides[curated.id] !== undefined
         ? overrides.featuredOverrides[curated.id]
+        : trackedOverride?.featured !== undefined
+        ? trackedOverride.featured
+        : mappedRepoId && TRACKED_FEATURED_REPO_IDS.has(mappedRepoId)
+        ? true
         : curated.featured;
 
     if (!matchedRepo) {
       return {
         ...curated,
+        title: trackedOverride?.title ?? curated.title,
+        category: trackedOverride?.category ?? curated.category,
         description: customDescription ?? curated.description,
+        imageUrl: trackedOverride?.imageUrl ?? curated.imageUrl,
+        techStack: trackedOverride?.techStack ?? curated.techStack,
+        liveUrl: trackedOverride?.liveUrl ?? curated.liveUrl,
         featured: effectiveFeatured,
+        githubRepoId: mappedRepoId ?? curated.githubRepoId,
         isCurated: true,
+        sourceMissing: Boolean(matchedMissing),
       };
     }
 
@@ -352,18 +453,27 @@ export function mergePortfolioProjects(
     }
 
     const safeDemoUrl = isSafeHttpUrl(matchedRepo.homepage);
-    const mergedTech = curated.techStack.length > 0
-      ? curated.techStack
-      : [matchedRepo.language, ...(matchedRepo.topics ?? [])].filter(
-          (v): v is string => Boolean(v)
-        );
+    const mergedTech =
+      trackedOverride?.techStack ??
+      (curated.techStack.length > 0
+        ? curated.techStack
+        : [matchedRepo.language, ...(matchedRepo.topics ?? [])].filter(
+            (v): v is string => Boolean(v)
+          ));
 
     return {
       ...curated,
-      // Keep manual title, description, category, techStack, and curated githubUrl
+      title: trackedOverride?.title ?? curated.title,
+      category: trackedOverride?.category ?? curated.category,
       description: customDescription ?? curated.description,
+      imageUrl: trackedOverride?.imageUrl ?? curated.imageUrl,
       techStack: mergedTech,
-      liveUrl: curated.liveUrl ?? safeDemoUrl,
+      // Preserve curated githubUrl unless repo was renamed and id matched
+      githubUrl:
+        curated.githubUrl.includes('?tab=repositories')
+          ? isSafeHttpUrl(matchedRepo.html_url) ?? curated.githubUrl
+          : curated.githubUrl,
+      liveUrl: trackedOverride?.liveUrl ?? curated.liveUrl ?? safeDemoUrl,
       featured: effectiveFeatured,
       githubRepoId: matchedRepo.id,
       repoName: matchedRepo.name,
@@ -382,12 +492,14 @@ export function mergePortfolioProjects(
     };
   });
 
-  // 2. Append newly discovered eligible public repositories sorted by updated_at desc
+  // 2. Append newly discovered eligible public GitHub repositories
   let importedCount = 0;
   const extraGitHubProjects: Project[] = [];
 
   for (const repo of eligibleRepos) {
     if (matchedRepoIds.has(repo.id)) continue;
+    if (TRACKED_HIDDEN_REPO_IDS.has(repo.id)) continue;
+
     matchedRepoIds.add(repo.id);
 
     if (!knownIdSet.has(repo.id)) {
@@ -397,6 +509,7 @@ export function mergePortfolioProjects(
     }
 
     const id = `gh-${repo.id}`;
+    const trackedOverride = TRACKED_MANUAL_OVERRIDES[String(repo.id)];
     const techList = Array.from(
       new Set(
         [repo.language, ...(repo.topics ?? [])].filter(
@@ -405,17 +518,23 @@ export function mergePortfolioProjects(
       )
     );
 
-    const customDescription = overrides.customDescriptions[id];
-    const effectiveFeatured = overrides.featuredOverrides[id] ?? false;
+    const customDescription = overrides.customDescriptions[id] ?? trackedOverride?.description;
+    const effectiveFeatured =
+      overrides.featuredOverrides[id] !== undefined
+        ? overrides.featuredOverrides[id]
+        : trackedOverride?.featured !== undefined
+        ? trackedOverride.featured
+        : TRACKED_FEATURED_REPO_IDS.has(repo.id);
 
     extraGitHubProjects.push({
       id,
-      title: formatRepoTitle(repo.name),
-      category: inferProjectCategory(repo),
+      title: trackedOverride?.title ?? formatRepoTitle(repo.name),
+      category: trackedOverride?.category ?? inferProjectCategory(repo),
       description: customDescription ?? repo.description?.trim() ?? '',
-      techStack: techList,
+      imageUrl: trackedOverride?.imageUrl,
+      techStack: trackedOverride?.techStack ?? techList,
       githubUrl: isSafeHttpUrl(repo.html_url) ?? `https://github.com/${repo.full_name}`,
-      liveUrl: isSafeHttpUrl(repo.homepage),
+      liveUrl: trackedOverride?.liveUrl ?? isSafeHttpUrl(repo.homepage),
       featured: effectiveFeatured,
       githubRepoId: repo.id,
       repoName: repo.name,
@@ -434,10 +553,48 @@ export function mergePortfolioProjects(
     });
   }
 
+  // 3. Retain missing non-curated repositories safely marked as sourceMissing
+  //    (filtered from default public view unless inspected in Manage)
+  for (const missing of missingRepos) {
+    if (matchedRepoIds.has(missing.id)) continue;
+    if (CURATED_REPO_ID_TO_PROJECT_ID[missing.id]) continue;
+
+    const id = `gh-${missing.id}`;
+    const trackedOverride = TRACKED_MANUAL_OVERRIDES[String(missing.id)];
+    const customDescription = overrides.customDescriptions[id] ?? trackedOverride?.description;
+
+    extraGitHubProjects.push({
+      id,
+      title: trackedOverride?.title ?? formatRepoTitle(missing.name),
+      category: trackedOverride?.category ?? inferProjectCategory(missing),
+      description: customDescription ?? missing.description?.trim() ?? '',
+      imageUrl: trackedOverride?.imageUrl,
+      techStack: trackedOverride?.techStack ?? [],
+      githubUrl: isSafeHttpUrl(missing.html_url) ?? `https://github.com/${missing.full_name}`,
+      liveUrl: trackedOverride?.liveUrl ?? isSafeHttpUrl(missing.homepage),
+      featured: overrides.featuredOverrides[id] ?? trackedOverride?.featured ?? false,
+      githubRepoId: missing.id,
+      repoName: missing.name,
+      primaryLanguage: missing.language,
+      topics: missing.topics ?? [],
+      stars: missing.stargazers_count,
+      forks: missing.forks_count,
+      createdAt: missing.created_at,
+      updatedAt: missing.updated_at,
+      licenseName: missing.license?.spdx_id ?? null,
+      isSyncedFromGitHub: true,
+      isCurated: false,
+      isFork: missing.fork,
+      isArchived: missing.archived,
+      sourceMissing: true,
+    });
+  }
+
   return {
     projects: [...mergedCurated, ...extraGitHubProjects],
     importedCount,
     updatedCount,
+    missingCount: missingRepos.length,
     knownRepoIds: Array.from(matchedRepoIds),
   };
 }
@@ -462,11 +619,11 @@ export function saveCachedSyncSnapshot(snapshot: GitHubSyncSnapshot): void {
   }
 }
 
-export function isCacheFresh(lastSyncedAt: string | null): boolean {
+export function isCacheFresh(lastSyncedAt: string | null, ttlMs = SYNC_INTERVAL_MS): boolean {
   if (!lastSyncedAt) return false;
   const ts = Date.parse(lastSyncedAt);
   if (!Number.isFinite(ts)) return false;
-  return Date.now() - ts < CACHE_TTL_MS;
+  return Date.now() - ts < ttlMs;
 }
 
 export function loadSyncSettings(): SyncFilterSettings {
