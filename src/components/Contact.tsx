@@ -7,6 +7,7 @@ import { SOCIAL_LINKS } from '../data/portfolioData';
 import { TiltCard3D } from './TiltCard3D';
 import { useToast } from '../context/ToastContext';
 import { EASE_OUT_EXPO, VIEWPORT_CONFIG } from '../utils/motion';
+import { submitWeb3FormsContact } from '../utils/web3forms';
 import {
   SplitFlapText,
   MaskRiseText,
@@ -30,7 +31,6 @@ interface FormStatus {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() ?? '';
-const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 async function copyTextSafely(text: string): Promise<boolean> {
   try {
@@ -69,6 +69,7 @@ export const Contact: React.FC = () => {
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<FormStatus | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [botcheck, setBotcheck] = useState(false);
   const submitLockRef = useRef(false);
 
   const handleCopyEmail = async () => {
@@ -134,6 +135,14 @@ export const Contact: React.FC = () => {
       return;
     }
 
+    if (botcheck) {
+      setStatus({
+        type: 'error',
+        text: 'Unable to verify human submission. Please refresh and try again.',
+      });
+      return;
+    }
+
     if (!WEB3FORMS_ACCESS_KEY) {
       setStatus({
         type: 'error',
@@ -148,34 +157,23 @@ export const Contact: React.FC = () => {
     setStatus(null);
     setIsSubmitting(true);
 
-    const trimmedName = formData.name.trim();
-    const trimmedEmail = formData.email.trim();
-    const trimmedSubject = formData.subject.trim();
-    const trimmedMessage = formData.message.trim();
-
     try {
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          name: trimmedName,
-          email: trimmedEmail,
-          subject: trimmedSubject || `Portfolio Contact from ${trimmedName}`,
-          message: trimmedMessage,
-          from_name: 'Portfolio Contact Form',
-        }),
+      const outcome = await submitWeb3FormsContact({
+        accessKey: WEB3FORMS_ACCESS_KEY,
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+        botcheck,
       });
 
-      const result = (await response.json().catch(() => null)) as
-        | { success?: boolean; message?: string }
-        | null;
-
-      if (!response.ok || !result?.success) {
-        throw new Error(result?.message || 'Submission failed');
+      if (!outcome.ok) {
+        const message =
+          outcome.errorMessage ||
+          "Unable to send your message right now. Please try again or use 'Copy Draft' below.";
+        setStatus({ type: 'error', text: message });
+        showToast('Failed to send message. Please try again or copy draft.', 'error');
+        return;
       }
 
       setStatus({
@@ -189,12 +187,7 @@ export const Contact: React.FC = () => {
         subject: '',
         message: '',
       });
-    } catch {
-      setStatus({
-        type: 'error',
-        text: "Unable to send your message right now. Please try again or use 'Copy Draft' below.",
-      });
-      showToast('Failed to send message. Please try again or copy draft.', 'error');
+      setBotcheck(false);
     } finally {
       submitLockRef.current = false;
       setIsSubmitting(false);
@@ -334,6 +327,18 @@ export const Contact: React.FC = () => {
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                {/* Official Web3Forms honeypot field (invisible to human visitors) */}
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  checked={botcheck}
+                  onChange={(e) => setBotcheck(e.target.checked)}
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="contact-name" className="block text-xs font-mono text-[#FBBF24] mb-1.5">

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manoj-portfolio-4esf.onrender.com/sitemap.xml

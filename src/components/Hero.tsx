@@ -1,6 +1,6 @@
 import React, { useState, Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
-import { Download, ArrowRight, Github, Linkedin, Mail, Camera } from 'lucide-react';
+import { Download, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 import { PERSONAL_INFO, SOCIAL_LINKS } from '../data/portfolioData';
 import { downloadFormattedResume } from '../utils/resume';
 import { useToast } from '../context/ToastContext';
@@ -27,42 +27,9 @@ interface HeroProps {
   motionEnabled: boolean;
 }
 
-const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
-
 export const Hero: React.FC<HeroProps> = ({ motionEnabled }) => {
-  const [profileImg, setProfileImg] = useState<string>('/manoj-profile.jpg');
   const [isDownloadingResume, setIsDownloadingResume] = useState(false);
   const { showToast } = useToast();
-
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-      showToast('Please select a valid JPG, PNG, WEBP, or GIF image.', 'error');
-      e.target.value = '';
-      return;
-    }
-
-    if (file.size > MAX_IMAGE_SIZE_BYTES) {
-      showToast('Image must be 5 MB or smaller for smooth preview.', 'error');
-      e.target.value = '';
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      if (typeof reader.result === 'string') {
-        setProfileImg(reader.result);
-        showToast('Preview photo updated locally.', 'success');
-      }
-    };
-    reader.onerror = () => {
-      showToast('Could not read the selected image file.', 'error');
-    };
-    reader.readAsDataURL(file);
-  };
 
   const handleResumeDownload = async () => {
     if (isDownloadingResume) return;
@@ -101,14 +68,9 @@ export const Hero: React.FC<HeroProps> = ({ motionEnabled }) => {
               transition={{ duration: 0.5, delay: 0.06, ease: EASE_OUT_EXPO }}
               className="space-y-1.5"
             >
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-                <p className="text-sm sm:text-base font-mono tracking-wider text-[#FF6B4A]">
-                  <ScrambleDecodeText text="Hey there! I am" />
-                </p>
-                <span className="hidden sm:inline-block text-[10px] font-mono uppercase tracking-[0.22em] px-2 py-0.5 rounded bg-[#1A1724] border border-[#261E35]">
-                  <TextMaskText text="PORTFOLIO // CUTM" className="font-bold" />
-                </span>
-              </div>
+              <p className="text-sm sm:text-base font-mono tracking-wider text-[#FF6B4A]">
+                <ScrambleDecodeText text="Hey there! I am" />
+              </p>
               {/* Primary Accent & Name: #FF6B4A (Vibrant Coral) -> Gradient Flow */}
               <h1 className="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight">
                 <span className="block drop-shadow-[0_0_35px_rgba(255,107,74,0.35)]">
@@ -252,36 +214,23 @@ export const Hero: React.FC<HeroProps> = ({ motionEnabled }) => {
               {/* Big Profile Image Container */}
               <div className="relative w-full h-95 sm:h-107.5 rounded-2xl overflow-hidden bg-[#0D0B12] border border-white/10 shadow-2xl">
                 <img
-                  src={profileImg}
+                  src="/manoj-profile.jpg"
                   alt="Mekala Manoj Kumar"
+                  width={768}
+                  height={1024}
+                  decoding="async"
+                  fetchPriority="high"
                   className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  onError={() => setProfileImg('/manoj-profile.jpg')}
                 />
 
                 {/* Subtle cyber gradient overlay at bottom of photo */}
                 <div className="absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-[#0D0B12] via-[#0D0B12]/80 to-transparent pointer-events-none" />
 
                 {/* Top Badge: SDE Aspirant Status in #261E35 with #FBBF24 */}
-                <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#261E35]/90 backdrop-blur-md border border-[#F59E0B]/40 text-[11px] font-mono text-[#FBBF24] flex items-center gap-1.5 shadow-lg">
+                <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#261E35]/90 backdrop-blur-md border border-[#F59E0B]/40 text-[11px] font-mono flex items-center gap-1.5 shadow-lg">
                   <span className="w-2 h-2 rounded-full bg-[#FF6B4A]" />
-                  <span>SDE & Data Science</span>
+                  <TextMaskText text="SDE & Data Science" className="font-semibold" />
                 </div>
-
-                {/* Top Right: Change Photo Control */}
-                <label
-                  title="Preview a custom profile photo locally (JPG, PNG, WEBP, GIF, max 5 MB)"
-                  className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#1A1724]/90 backdrop-blur-md border border-white/20 text-[11px] font-mono text-[#F8FAFC] hover:text-[#FF6B4A] hover:border-[#FF6B4A]/50 cursor-pointer flex items-center gap-1.5 transition-colors shadow-lg focus-within:ring-2 focus-within:ring-[#FF6B4A]"
-                >
-                  <Camera className="w-3.5 h-3.5" />
-                  <span>Change</span>
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp,image/gif"
-                    onChange={handleImageUpload}
-                    className="sr-only"
-                    title="Change profile photo"
-                  />
-                </label>
 
                 {/* Bottom Overlay Info Banner directly inside the card */}
                 <div className="absolute inset-x-0 bottom-0 p-4 text-left">

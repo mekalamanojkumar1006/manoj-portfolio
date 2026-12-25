@@ -52,8 +52,12 @@ export interface Certification {
   id: string;
   title: string;
   issuer: string;
-  skillsLearned: string[];
+  issueDate?: string;
+  credentialId?: string;
   verifyUrl?: string;
+  imageUrl?: string;
+  documentUrl?: string;
+  skillsLearned: string[];
 }
 
 export interface Service {

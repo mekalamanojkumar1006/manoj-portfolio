@@ -52,6 +52,10 @@ export const About: React.FC = () => {
                   <img
                     src="/manoj-profile.jpg"
                     alt="Mekala Manoj Kumar"
+                    width={768}
+                    height={1024}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
