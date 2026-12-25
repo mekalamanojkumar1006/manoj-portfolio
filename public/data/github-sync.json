@@ -70,10 +70,10 @@
       "fork": false,
       "archived": false,
       "visibility": "public",
-      "size": 5934,
+      "size": 5972,
       "created_at": "2026-12-08T08:19:13Z",
       "updated_at": "2026-12-08T08:22:21Z",
-      "pushed_at": "2026-12-25T03:50:49Z",
+      "pushed_at": "2026-12-25T17:55:53Z",
       "default_branch": "main",
       "license": null,
       "owner": {
@@ -465,30 +465,6 @@
       }
     },
     {
-      "id": 1177688993,
-      "name": "protfolio",
-      "full_name": "mekalamanojkumar1006/protfolio",
-      "description": null,
-      "html_url": "https://github.com/mekalamanojkumar1006/protfolio",
-      "homepage": null,
-      "language": "TypeScript",
-      "topics": [],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "fork": false,
-      "archived": false,
-      "visibility": "public",
-      "size": 362,
-      "created_at": "2026-03-10T09:18:24Z",
-      "updated_at": "2026-03-10T09:33:59Z",
-      "pushed_at": "2026-03-10T09:33:56Z",
-      "default_branch": "main",
-      "license": null,
-      "owner": {
-        "login": "mekalamanojkumar1006"
-      }
-    },
-    {
       "id": 1177684494,
       "name": "FormFlow",
       "full_name": "mekalamanojkumar1006/FormFlow",
@@ -537,14 +513,41 @@
       }
     }
   ],
-  "missingRepositories": [],
-  "generatedAt": "2026-12-25T12:49:35.398Z",
+  "missingRepositories": [
+    {
+      "id": 1177688993,
+      "name": "protfolio",
+      "full_name": "mekalamanojkumar1006/protfolio",
+      "description": null,
+      "html_url": "https://github.com/mekalamanojkumar1006/protfolio",
+      "homepage": null,
+      "language": "TypeScript",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "archived": false,
+      "visibility": "public",
+      "size": 362,
+      "created_at": "2026-03-10T09:18:24Z",
+      "updated_at": "2026-03-10T09:33:59Z",
+      "pushed_at": "2026-03-10T09:33:56Z",
+      "default_branch": "main",
+      "license": null,
+      "owner": {
+        "login": "mekalamanojkumar1006"
+      },
+      "sourceStatus": "missing",
+      "missingSince": "2026-12-25T22:18:23.819Z"
+    }
+  ],
+  "generatedAt": "2026-12-25T22:18:23.819Z",
   "stats": {
-    "totalRepositories": 22,
+    "totalRepositories": 21,
     "addedCount": 0,
     "updatedCount": 1,
     "renamedCount": 0,
-    "missingCount": 0,
+    "missingCount": 1,
     "rateLimitRemaining": 4999
   },
   "lastChanges": {
@@ -553,6 +556,8 @@
       1488160173
     ],
     "renamedRepos": [],
-    "missingRepoIds": []
+    "missingRepoIds": [
+      1177688993
+    ]
   }
 }
