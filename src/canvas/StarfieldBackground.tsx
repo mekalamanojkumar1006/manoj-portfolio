@@ -1,4 +1,4 @@
-import React, { useRef, useMemo } from 'react';
+import React, { useRef, useMemo, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { CanvasErrorBoundary } from './CanvasErrorBoundary';
@@ -78,6 +78,19 @@ interface StarfieldBackgroundProps {
 }
 
 export const StarfieldBackground: React.FC<StarfieldBackgroundProps> = ({ motionEnabled = true }) => {
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
   if (!motionEnabled) {
     return (
       <div className="fixed inset-0 pointer-events-none z-0 bg-[#0D0B12]">
@@ -96,10 +109,10 @@ export const StarfieldBackground: React.FC<StarfieldBackgroundProps> = ({ motion
         <Canvas
           camera={{ position: [0, 0, 20], fov: 60 }}
           gl={{ antialias: false, powerPreference: 'high-performance' }}
-          dpr={[1, 1.5]}
+          dpr={isMobileViewport ? [1, 1.25] : [1, 1.5]}
           className="w-full h-full"
         >
-          <StarsField count={1100} />
+          <StarsField count={isMobileViewport ? 550 : 1100} />
         </Canvas>
       </CanvasErrorBoundary>
       <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#0D0B12]/50 to-[#0D0B12]" />

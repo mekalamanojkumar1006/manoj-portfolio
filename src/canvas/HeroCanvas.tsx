@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, Text } from '@react-three/drei';
 import * as THREE from 'three';
@@ -188,12 +188,25 @@ interface HeroCanvasProps {
 }
 
 export const HeroCanvas: React.FC<HeroCanvasProps> = ({ motionEnabled = true }) => {
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
   if (!motionEnabled) {
     return (
-      <div className="w-full h-full min-h-105 flex items-center justify-center relative">
-        <div className="relative w-72 h-72 rounded-full border border-[#FF6B4A]/30 bg-linear-to-tr from-[#261E35] via-[#1A1724] to-[#0D0B12] flex items-center justify-center shadow-[0_0_50px_rgba(255,107,74,0.2)]">
-          <div className="w-48 h-48 rounded-full border border-[#F59E0B]/40 flex items-center justify-center">
-            <span className="text-4xl font-black text-gradient font-mono">{"< MK />"}</span>
+      <div className="w-full h-full min-h-85 sm:min-h-105 flex items-center justify-center relative">
+        <div className="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full border border-[#FF6B4A]/30 bg-linear-to-tr from-[#261E35] via-[#1A1724] to-[#0D0B12] flex items-center justify-center shadow-[0_0_50px_rgba(255,107,74,0.2)]">
+          <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-full border border-[#F59E0B]/40 flex items-center justify-center">
+            <span className="text-3xl sm:text-4xl font-black text-gradient font-mono">{"< MK />"}</span>
           </div>
         </div>
       </div>
@@ -201,11 +214,11 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({ motionEnabled = true }) 
   }
 
   return (
-    <div className="w-full h-full min-h-105 lg:min-h-137.5 relative">
+    <div className="w-full h-full min-h-85 sm:min-h-105 lg:min-h-137.5 relative">
       <CanvasErrorBoundary
         fallback={
           <div className="w-full h-full flex items-center justify-center">
-            <div className="w-64 h-64 rounded-full border border-[#FF6B4A]/30 flex items-center justify-center">
+            <div className="w-60 h-60 sm:w-64 sm:h-64 rounded-full border border-[#FF6B4A]/30 flex items-center justify-center">
               <span className="text-3xl font-mono text-[#FF6B4A]">{"< MK />"}</span>
             </div>
           </div>
@@ -214,7 +227,7 @@ export const HeroCanvas: React.FC<HeroCanvasProps> = ({ motionEnabled = true }) 
         <Canvas
           camera={{ position: [0, 0, 7.5], fov: 48 }}
           gl={{ antialias: true, alpha: true }}
-          dpr={[1, 1.5]}
+          dpr={isMobileViewport ? [1, 1.25] : [1, 1.5]}
           className="w-full h-full"
         >
           <ambientLight intensity={0.7} />

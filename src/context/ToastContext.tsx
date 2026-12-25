@@ -47,7 +47,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       <div
         aria-live="polite"
         aria-atomic="true"
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 sm:left-6 sm:translate-x-0 z-50 flex flex-col gap-2.5 w-[calc(100%-2rem)] sm:w-auto max-w-sm pointer-events-none"
+        className="fixed bottom-20 left-1/2 -translate-x-1/2 sm:bottom-6 sm:left-6 sm:translate-x-0 z-50 flex flex-col gap-2.5 w-[calc(100%-2rem)] sm:w-auto max-w-sm pointer-events-none"
       >
         <AnimatePresence mode="popLayout">
           {toasts.map((toast) => {

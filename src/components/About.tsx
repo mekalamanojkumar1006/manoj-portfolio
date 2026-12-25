@@ -19,10 +19,10 @@ import {
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="py-24 relative z-10">
+    <section id="about" className="py-16 sm:py-24 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#261E35] border border-[#F59E0B]/30 text-xs font-mono text-[#FBBF24]">
             <Compass className="w-3.5 h-3.5" />
             <SplitFlapText text="A LITTLE ABOUT ME" />
@@ -46,7 +46,7 @@ export const About: React.FC = () => {
         >
           {/* Main Story & Mindset Card */}
           <div className="md:col-span-7">
-            <TiltCard3D className="h-full bg-[#1A1724]/75 p-8 border border-[#261E35] hover:border-[#FF6B4A]/50">
+            <TiltCard3D className="h-full bg-[#1A1724]/75 p-5 sm:p-8 border border-[#261E35] hover:border-[#FF6B4A]/50">
               <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
                 <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#FF6B4A]/50 shrink-0 shadow-lg shadow-[#FF6B4A]/20">
                   <img
@@ -111,13 +111,13 @@ export const About: React.FC = () => {
           {/* Right Side Column: Education & SIH Cards */}
           <div className="md:col-span-5 flex flex-col gap-6">
             {/* Education Card */}
-            <TiltCard3D className="flex-1 bg-[#1A1724]/75 p-6 border border-[#261E35] hover:border-[#F59E0B]/50 flex flex-col justify-between" glowColor="rgba(245, 158, 11, 0.25)">
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-[#261E35] text-[#F59E0B] border border-[#F59E0B]/30">
+            <TiltCard3D className="flex-1 bg-[#1A1724]/75 p-5 sm:p-6 border border-[#261E35] hover:border-[#F59E0B]/50 flex flex-col justify-between" glowColor="rgba(245, 158, 11, 0.25)">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="p-3 rounded-xl bg-[#261E35] text-[#F59E0B] border border-[#F59E0B]/30 shrink-0">
                     <GraduationCap className="w-6 h-6" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[11px] font-mono uppercase text-[#F59E0B] font-semibold tracking-wider block">
                       Education
                     </span>
@@ -146,9 +146,9 @@ export const About: React.FC = () => {
             </TiltCard3D>
 
             {/* Smart India Hackathon Highlight Card */}
-            <TiltCard3D className="flex-1 bg-[#1A1724]/75 p-6 border border-[#261E35] hover:border-[#FF6B4A]/50 flex flex-col justify-between" glowColor="rgba(255, 107, 74, 0.25)">
+            <TiltCard3D className="flex-1 bg-[#1A1724]/75 p-5 sm:p-6 border border-[#261E35] hover:border-[#FF6B4A]/50 flex flex-col justify-between" glowColor="rgba(255, 107, 74, 0.25)">
               <div className="flex items-start gap-3">
-                <div className="p-3 rounded-xl bg-[#261E35] text-[#FF6B4A] border border-[#FF6B4A]/30">
+                <div className="p-3 rounded-xl bg-[#261E35] text-[#FF6B4A] border border-[#FF6B4A]/30 shrink-0">
                   <Award className="w-6 h-6" />
                 </div>
                 <div>

@@ -144,7 +144,7 @@ export const Navbar: React.FC<NavbarProps> = ({ motionEnabled, toggleMotion }) =
             <button
               type="button"
               onClick={toggleMotion}
-              className={`p-2 sm:px-3 sm:py-2 rounded-xl text-xs font-mono flex items-center gap-1.5 transition-all duration-200 border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] ${
+              className={`p-2.5 sm:px-3 sm:py-2 min-w-10 min-h-10 rounded-xl text-xs font-mono flex items-center justify-center gap-1.5 transition-all duration-200 border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] ${
                 motionEnabled
                   ? 'border-[#FF6B4A]/40 text-[#FF6B4A] bg-[#261E35] hover:bg-[#261E35]/80'
                   : 'border-[#261E35] text-slate-300 bg-[#1A1724] hover:bg-[#261E35]'
@@ -165,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({ motionEnabled, toggleMotion }) =
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-[#261E35] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
+              className="lg:hidden p-2 min-w-10 min-h-10 flex items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-[#261E35] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
@@ -192,7 +192,7 @@ export const Navbar: React.FC<NavbarProps> = ({ motionEnabled, toggleMotion }) =
                 height: 0,
                 transition: { duration: 0.22, ease: EASE_IN_OUT_CUBIC },
               }}
-              className="lg:hidden overflow-hidden bg-[#1A1724]/95 backdrop-blur-md border-b border-[#261E35] mt-2"
+              className="lg:hidden overflow-hidden overflow-y-auto max-h-[calc(100dvh-5rem)] bg-[#1A1724]/95 backdrop-blur-md border-b border-[#261E35] mt-2"
             >
               <div className="px-4 pt-3 pb-5 space-y-1">
                 {NAV_LINKS.map((link) => {

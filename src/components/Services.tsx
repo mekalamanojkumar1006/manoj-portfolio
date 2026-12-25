@@ -43,7 +43,7 @@ export const Services: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: cappedStagger(index, 0.055, 0.28), ease: EASE_OUT_EXPO }}
             >
-              <TiltCard3D className="h-full bg-[#1A1724]/80 p-6 border border-[#261E35] hover:border-[#FF6B4A]/50 flex flex-col justify-between">
+              <TiltCard3D className="h-full bg-[#1A1724]/80 p-5 sm:p-6 border border-[#261E35] hover:border-[#FF6B4A]/50 flex flex-col justify-between">
                 <div>
                   <div className="w-12 h-12 rounded-2xl bg-[#261E35] text-[#FF6B4A] border border-[#FF6B4A]/30 flex items-center justify-center mb-5">
                     <IconComponent className="w-6 h-6" />

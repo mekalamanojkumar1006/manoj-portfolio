@@ -58,7 +58,7 @@ export const Skills: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: cappedStagger(index, 0.055, 0.28), ease: EASE_OUT_EXPO }}
             >
-              <TiltCard3D className="h-full bg-[#1A1724]/75 p-6 border border-[#261E35] hover:border-[#FF6B4A]/50 flex flex-col justify-between">
+              <TiltCard3D className="h-full bg-[#1A1724]/75 p-5 sm:p-6 border border-[#261E35] hover:border-[#FF6B4A]/50 flex flex-col justify-between">
                 <div>
                   {/* Header with Icon */}
                   <div className="flex items-center gap-3 mb-4">

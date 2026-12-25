@@ -40,7 +40,7 @@ export const CollapsibleSection: React.FC<CollapsibleSectionProps> = ({
     <section id={id} className="relative z-10 scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center">
-          <TiltCard3D className="bg-[#1A1724]/80 p-8 sm:p-10 border border-[#261E35] hover:border-[#FF6B4A]/50 relative overflow-hidden">
+          <TiltCard3D className="bg-[#1A1724]/80 p-5 sm:p-10 border border-[#261E35] hover:border-[#FF6B4A]/50 relative overflow-hidden">
             <div className="absolute -inset-1 rounded-3xl bg-linear-to-r from-[#FF6B4A]/10 via-[#F59E0B]/10 to-[#261E35]/20 blur-xl pointer-events-none" />
 
             <div className="relative z-10 space-y-4">
@@ -62,7 +62,7 @@ export const CollapsibleSection: React.FC<CollapsibleSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsOpen((prev) => !prev)}
-                  className="px-8 py-3.5 rounded-2xl bg-linear-to-r from-[#FF6B4A] to-[#F59E0B] hover:from-[#FF6B4A] hover:to-[#FB923C] text-[#0D0B12] font-bold text-sm inline-flex items-center gap-2.5 shadow-lg shadow-[#FF6B4A]/25 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
+                  className="max-w-full px-5 sm:px-8 py-3.5 rounded-2xl bg-linear-to-r from-[#FF6B4A] to-[#F59E0B] hover:from-[#FF6B4A] hover:to-[#FB923C] text-[#0D0B12] font-bold text-sm inline-flex items-center justify-center gap-2.5 shadow-lg shadow-[#FF6B4A]/25 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
                   aria-expanded={isOpen}
                   aria-controls={contentId}
                 >

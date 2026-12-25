@@ -46,24 +46,26 @@ export const SplitFlapText: React.FC<
     return () => window.clearInterval(id);
   }, [text, shouldAnimate, reducedMotion, cycle]);
 
+  const words = display.split(' ');
+
   return (
     <span
       ref={ref}
       aria-label={text}
       onMouseEnter={replayOnHover ? () => setCycle((c) => c + 1) : undefined}
-      className={`inline-flex flex-wrap items-center gap-[0.04em] ${className}`}
+      className={`inline-flex flex-wrap items-center justify-center gap-x-[0.35em] gap-y-0.5 ${className}`}
     >
-      <span aria-hidden="true" className="inline-flex flex-wrap">
-        {display.split('').map((ch, idx) => (
-          <span
-            key={idx}
-            className={
-              ch === ' '
-                ? 'w-[0.35em]'
-                : 'inline-block transition-transform duration-150'
-            }
-          >
-            {ch === ' ' ? '\u00A0' : ch}
+      <span aria-hidden="true" className="inline-flex flex-wrap items-center justify-center gap-x-[0.35em] gap-y-0.5">
+        {words.map((word, wordIdx) => (
+          <span key={wordIdx} className="inline-flex whitespace-nowrap gap-[0.04em]">
+            {word.split('').map((ch, charIdx) => (
+              <span
+                key={charIdx}
+                className="inline-block transition-transform duration-150"
+              >
+                {ch}
+              </span>
+            ))}
           </span>
         ))}
       </span>

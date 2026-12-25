@@ -78,7 +78,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom copyright bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#F8FAFC]/65">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#F8FAFC]/65 text-center sm:text-left">
           <p>© {new Date().getFullYear()} Mekala Manoj Kumar. Designed & coded by hand with React, Vite & Three.js</p>
           <p className="flex items-center gap-1.5 text-[#F8FAFC]/75">
             <span>Built with care</span>
@@ -108,7 +108,7 @@ export const Footer: React.FC = () => {
             }}
             onClick={scrollToTop}
             title="Scroll back to top"
-            className="fixed bottom-6 right-6 z-40 p-3.5 rounded-2xl bg-linear-to-tr from-[#FF6B4A] to-[#F59E0B] text-[#0D0B12] hover:scale-110 active:scale-95 transition-transform duration-200 shadow-[0_0_20px_rgba(255,107,74,0.4)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 p-3.5 rounded-2xl bg-linear-to-tr from-[#FF6B4A] to-[#F59E0B] text-[#0D0B12] hover:scale-110 active:scale-95 transition-transform duration-200 shadow-[0_0_20px_rgba(255,107,74,0.4)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
             aria-label="Scroll back to top"
           >
             <ArrowUp className="w-5 h-5 stroke-[2.5]" />

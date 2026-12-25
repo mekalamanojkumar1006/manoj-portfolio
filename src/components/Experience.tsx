@@ -24,7 +24,7 @@ export const Experience: React.FC = () => {
         
         {/* Interactive Trigger Card with Button */}
         <div className="max-w-3xl mx-auto text-center">
-          <TiltCard3D className="bg-[#1A1724]/80 p-8 sm:p-10 border border-[#261E35] hover:border-[#FF6B4A]/50 relative overflow-hidden">
+          <TiltCard3D className="bg-[#1A1724]/80 p-5 sm:p-10 border border-[#261E35] hover:border-[#FF6B4A]/50 relative overflow-hidden">
             {/* Ambient Background Glow */}
             <div className="absolute -inset-1 rounded-3xl bg-linear-to-r from-[#FF6B4A]/10 via-[#F59E0B]/10 to-[#261E35]/20 blur-xl pointer-events-none" />
 
@@ -48,7 +48,7 @@ export const Experience: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsOpen((prev) => !prev)}
-                  className="px-8 py-3.5 rounded-2xl bg-linear-to-r from-[#FF6B4A] to-[#F59E0B] hover:from-[#FF6B4A] hover:to-[#FB923C] text-[#0D0B12] font-bold text-sm inline-flex items-center gap-2.5 shadow-lg shadow-[#FF6B4A]/25 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
+                  className="max-w-full px-5 sm:px-8 py-3.5 rounded-2xl bg-linear-to-r from-[#FF6B4A] to-[#F59E0B] hover:from-[#FF6B4A] hover:to-[#FB923C] text-[#0D0B12] font-bold text-sm inline-flex items-center justify-center gap-2.5 shadow-lg shadow-[#FF6B4A]/25 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
                   aria-expanded={isOpen}
                   aria-controls="experience-timeline"
                 >
@@ -122,9 +122,9 @@ export const Experience: React.FC = () => {
                         <div className="hidden sm:block w-1/2" />
 
                         {/* Content Card Container */}
-                        <div className="w-full sm:w-1/2 pl-12 sm:pl-8 sm:pr-8">
+                        <div className="w-full sm:w-1/2 pl-10 sm:pl-8 sm:pr-8">
                           <TiltCard3D
-                            className="bg-[#1A1724]/75 p-6 border border-[#261E35] hover:border-[#FF6B4A]/50"
+                            className="bg-[#1A1724]/75 p-4 sm:p-6 border border-[#261E35] hover:border-[#FF6B4A]/50"
                             glowColor={
                               item.type === 'education'
                                 ? 'rgba(245, 158, 11, 0.2)'

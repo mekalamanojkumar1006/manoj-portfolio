@@ -166,12 +166,12 @@ export const Projects: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handleManualSync}
               disabled={isSyncing}
-              className="px-3 py-1.5 rounded-xl bg-[#261E35] hover:bg-[#FF6B4A]/20 border border-[#F59E0B]/30 hover:border-[#FF6B4A] text-xs font-mono text-[#FBBF24] inline-flex items-center gap-1.5 transition-colors disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
+              className="px-3.5 py-2 sm:px-3 sm:py-1.5 min-h-9 sm:min-h-0 rounded-xl bg-[#261E35] hover:bg-[#FF6B4A]/20 border border-[#F59E0B]/30 hover:border-[#FF6B4A] text-xs font-mono text-[#FBBF24] inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
               <span>{isSyncing ? 'Refreshing...' : 'Refresh GitHub'}</span>
@@ -181,7 +181,7 @@ export const Projects: React.FC = () => {
               type="button"
               onClick={() => setManageOpen((v) => !v)}
               aria-expanded={manageOpen}
-              className={`px-3 py-1.5 rounded-xl border text-xs font-mono inline-flex items-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] ${
+              className={`px-3.5 py-2 sm:px-3 sm:py-1.5 min-h-9 sm:min-h-0 rounded-xl border text-xs font-mono inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] ${
                 manageOpen
                   ? 'bg-[#261E35] text-[#FF6B4A] border-[#FF6B4A]/50'
                   : 'bg-[#1A1724] text-[#F8FAFC]/80 border-[#261E35] hover:border-[#FF6B4A]/40'
@@ -236,7 +236,7 @@ export const Projects: React.FC = () => {
               <button
                 type="button"
                 onClick={resetOverrides}
-                className="text-[11px] font-mono text-[#FBBF24] hover:text-[#FF6B4A] rounded px-1.5 py-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
+                className="text-[11px] font-mono text-[#FBBF24] hover:text-[#FF6B4A] rounded px-2.5 py-2 sm:px-1.5 sm:py-0.5 min-h-9 sm:min-h-0 inline-flex items-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
               >
                 Reset local overrides
               </button>
@@ -259,7 +259,7 @@ export const Projects: React.FC = () => {
                         onClick={() => toggleFeatured(proj)}
                         title={proj.featured ? 'Remove Featured' : 'Mark Featured'}
                         aria-label={`Toggle featured for ${proj.title}`}
-                        className={`p-1 rounded transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] ${
+                        className={`p-2 sm:p-1 min-w-9 min-h-9 sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center rounded transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] ${
                           proj.featured ? 'text-[#FBBF24]' : 'text-[#F8FAFC]/60 hover:text-[#FBBF24]'
                         }`}
                       >
@@ -270,7 +270,7 @@ export const Projects: React.FC = () => {
                         onClick={() => toggleHidden(proj.id)}
                         title={isHidden ? 'Show Project' : 'Hide Project'}
                         aria-label={`${isHidden ? 'Show' : 'Hide'} ${proj.title}`}
-                        className={`p-1 rounded transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] ${
+                        className={`p-2 sm:p-1 min-w-9 min-h-9 sm:min-w-0 sm:min-h-0 inline-flex items-center justify-center rounded transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] ${
                           isHidden ? 'text-[#FF6B4A]' : 'text-[#F8FAFC]/75 hover:text-[#FF6B4A]'
                         }`}
                       >
@@ -366,11 +366,11 @@ export const Projects: React.FC = () => {
               data-project-category={project.category}
               className="h-full flex"
             >
-              <TiltCard3D className="w-full h-full bg-[#1A1724]/80 p-6 border border-[#261E35] hover:border-[#FF6B4A]/50 flex flex-col justify-between group">
+              <TiltCard3D className="w-full h-full bg-[#1A1724]/80 p-4 sm:p-6 border border-[#261E35] hover:border-[#FF6B4A]/50 flex flex-col justify-between group">
                 {/* Top content area */}
                 <div className="flex-1 flex flex-col">
                   {/* Card Header & Category Badge + GitHub Stats */}
-                  <div className="flex items-start justify-between gap-2 mb-3">
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                     <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-[#261E35] border border-[#F59E0B]/30 text-[#FBBF24]">
                       {project.category}
                     </span>
@@ -428,7 +428,7 @@ export const Projects: React.FC = () => {
                   })()}
 
                   {/* Title */}
-                  <h3 className="text-lg font-bold text-[#F8FAFC] group-hover:text-[#FF6B4A] transition-colors mb-2 min-h-13 line-clamp-2">
+                  <h3 className="text-lg font-bold text-[#F8FAFC] group-hover:text-[#FF6B4A] transition-colors mb-2 sm:min-h-13 line-clamp-2">
                     <RGBGlitchText text={project.title} />
                   </h3>
 
@@ -444,7 +444,7 @@ export const Projects: React.FC = () => {
                   </p>
 
                   {/* Tech Stack Tags with #261E35 and #FBBF24 text */}
-                  <div className="flex flex-wrap gap-1.5 mb-4 pt-3 border-t border-[#261E35] min-h-14 content-start">
+                  <div className="flex flex-wrap gap-1.5 mb-4 pt-3 border-t border-[#261E35] sm:min-h-14 content-start">
                     {project.techStack.map((tech) => (
                       <span
                         key={tech}

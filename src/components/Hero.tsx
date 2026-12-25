@@ -45,9 +45,9 @@ export const Hero: React.FC<HeroProps> = ({ motionEnabled }) => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen pt-24 pb-16 flex items-center justify-center overflow-hidden">
+    <section id="home" className="relative min-h-screen pt-20 pb-12 sm:pt-24 sm:pb-16 flex items-center justify-center overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           {/* Left Text & Bio Column */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
@@ -72,7 +72,7 @@ export const Hero: React.FC<HeroProps> = ({ motionEnabled }) => {
                 <ScrambleDecodeText text="Hey there! I am" />
               </p>
               {/* Primary Accent & Name: #FF6B4A (Vibrant Coral) -> Gradient Flow */}
-              <h1 className="text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight">
+              <h1 className="text-[2.125rem] leading-[1.12] sm:text-6xl xl:text-7xl font-extrabold tracking-tight">
                 <span className="block drop-shadow-[0_0_35px_rgba(255,107,74,0.35)]">
                   <GradientFlowText text={PERSONAL_INFO.name} />
                 </span>
@@ -87,11 +87,11 @@ export const Hero: React.FC<HeroProps> = ({ motionEnabled }) => {
               className="space-y-2.5"
             >
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1.5 text-xs sm:text-sm font-mono">
-                <div className="inline-flex items-center gap-2">
+                <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 max-w-full">
                   <span className="text-[#F8FAFC]/60">Focus:</span>
                   <RotatingWordText
                     words={PERSONAL_INFO.roleTitles}
-                    className="text-[#FF6B4A] font-semibold min-h-5"
+                    className="text-[#FF6B4A] font-semibold min-h-5 max-w-full"
                   />
                 </div>
                 <span className="text-[#F8FAFC]/30 hidden sm:inline">•</span>
@@ -141,7 +141,7 @@ export const Hero: React.FC<HeroProps> = ({ motionEnabled }) => {
               {/* Primary CTA Button: Gradient from #FF6B4A to #F59E0B with #0D0B12 dark text */}
               <a
                 href="#projects"
-                className="px-7 py-3.5 rounded-xl bg-linear-to-r from-[#FF6B4A] to-[#F59E0B] text-[#0D0B12] font-bold text-sm flex items-center gap-2 hover:shadow-[0_0_25px_rgba(255,107,74,0.4)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
+                className="px-5 sm:px-7 py-3.5 rounded-xl bg-linear-to-r from-[#FF6B4A] to-[#F59E0B] text-[#0D0B12] font-bold text-sm flex items-center justify-center gap-2 hover:shadow-[0_0_25px_rgba(255,107,74,0.4)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
               >
                 <span>Explore My Work</span>
                 <ArrowRight className="w-4 h-4 text-[#0D0B12] stroke-[2.5]" />
@@ -152,13 +152,13 @@ export const Hero: React.FC<HeroProps> = ({ motionEnabled }) => {
                 type="button"
                 onClick={handleResumeDownload}
                 disabled={isDownloadingResume}
-                className="px-6 py-3.5 rounded-xl bg-[#1A1724] border border-[#261E35] hover:border-[#FF6B4A]/50 text-[#F8FAFC] font-medium text-sm flex items-center gap-2 hover:bg-[#261E35] transition-all duration-200 active:scale-[0.98] disabled:opacity-60 disabled:cursor-wait cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
+                className="px-5 sm:px-6 py-3.5 rounded-xl bg-[#1A1724] border border-[#261E35] hover:border-[#FF6B4A]/50 text-[#F8FAFC] font-medium text-sm flex items-center justify-center gap-2 hover:bg-[#261E35] transition-all duration-200 active:scale-[0.98] disabled:opacity-60 disabled:cursor-wait cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
               >
                 <Download className="w-4 h-4 text-[#FF6B4A]" />
                 <span>{isDownloadingResume ? 'Preparing PDF...' : 'Download Resume'}</span>
               </button>
 
-              <div className="flex items-center gap-2 pl-1">
+              <div className="flex items-center gap-2 lg:pl-1">
                 <a
                   href={SOCIAL_LINKS.github}
                   target="_blank"
@@ -212,7 +212,7 @@ export const Hero: React.FC<HeroProps> = ({ motionEnabled }) => {
               <div className="absolute -inset-0.5 rounded-3xl bg-linear-to-r from-[#FF6B4A] to-[#F59E0B] opacity-25 blur-xl group-hover:opacity-45 transition-opacity duration-500 -z-10" />
 
               {/* Big Profile Image Container */}
-              <div className="relative w-full h-95 sm:h-107.5 rounded-2xl overflow-hidden bg-[#0D0B12] border border-white/10 shadow-2xl">
+              <div className="relative w-full h-85 sm:h-107.5 rounded-2xl overflow-hidden bg-[#0D0B12] border border-white/10 shadow-2xl">
                 <img
                   src="/manoj-profile.jpg"
                   alt="Mekala Manoj Kumar"
@@ -233,13 +233,13 @@ export const Hero: React.FC<HeroProps> = ({ motionEnabled }) => {
                 </div>
 
                 {/* Bottom Overlay Info Banner directly inside the card */}
-                <div className="absolute inset-x-0 bottom-0 p-4 text-left">
-                  <div className="flex items-center justify-between mb-1">
-                    <h3 className="text-xl sm:text-2xl font-black text-[#F8FAFC] tracking-tight">
+                <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 text-left">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                    <h3 className="text-lg sm:text-2xl font-black text-[#F8FAFC] tracking-tight">
                       <ThreeDExtrudeText text="Manoj Kumar" />
                     </h3>
                     {/* Tags & CGPA Pill: #261E35 background with #FBBF24 text */}
-                    <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#261E35] border border-[#F59E0B]/40 text-[#FBBF24]">
+                    <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#261E35] border border-[#F59E0B]/40 text-[#FBBF24] shrink-0">
                       <NumberCountUpText target={8.5} decimals={1} suffix=" CGPA" />
                     </span>
                   </div>

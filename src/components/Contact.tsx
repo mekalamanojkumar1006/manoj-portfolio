@@ -195,10 +195,10 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-24 relative z-10">
+    <section id="contact" className="py-16 sm:py-24 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#261E35] border border-[#F59E0B]/30 text-xs font-mono text-[#FBBF24]">
             <Mail className="w-3.5 h-3.5" />
             <SplitFlapText text="LET'S CONNECT" />
@@ -222,7 +222,7 @@ export const Contact: React.FC = () => {
           {/* Left Column: Direct Contact Details */}
           <div className="lg:col-span-5 space-y-4">
             {/* Email Card with Copy Button */}
-            <TiltCard3D className="bg-[#1A1724]/80 p-6 border border-[#261E35] hover:border-[#FF6B4A]/50">
+            <TiltCard3D className="bg-[#1A1724]/80 p-4 sm:p-6 border border-[#261E35] hover:border-[#FF6B4A]/50">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="p-3 rounded-xl bg-[#261E35] text-[#FF6B4A] border border-[#FF6B4A]/30 shrink-0">
@@ -234,7 +234,7 @@ export const Contact: React.FC = () => {
                     </span>
                     <a
                       href={`mailto:${SOCIAL_LINKS.email}`}
-                      className="text-sm sm:text-base font-semibold text-[#F8FAFC] hover:text-[#FF6B4A] transition-colors break-all rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
+                      className="text-[13px] sm:text-base font-semibold text-[#F8FAFC] hover:text-[#FF6B4A] transition-colors break-all rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
                     >
                       <SquiggleUnderlineText text={SOCIAL_LINKS.email} strokeColor="#FF6B4A" />
                     </a>
@@ -254,7 +254,7 @@ export const Contact: React.FC = () => {
             </TiltCard3D>
 
             {/* Phone Card */}
-            <TiltCard3D className="bg-[#1A1724]/80 p-6 border border-[#261E35] hover:border-[#F59E0B]/50">
+            <TiltCard3D className="bg-[#1A1724]/80 p-4 sm:p-6 border border-[#261E35] hover:border-[#F59E0B]/50">
               <div className="flex items-center gap-3">
                 <div className="p-3 rounded-xl bg-[#261E35] text-[#F59E0B] border border-[#F59E0B]/30 shrink-0">
                   <Phone className="w-5 h-5" />
@@ -274,7 +274,7 @@ export const Contact: React.FC = () => {
             </TiltCard3D>
 
             {/* Location Card */}
-            <TiltCard3D className="bg-[#1A1724]/80 p-6 border border-[#261E35] hover:border-[#FBBF24]/50">
+            <TiltCard3D className="bg-[#1A1724]/80 p-4 sm:p-6 border border-[#261E35] hover:border-[#FBBF24]/50">
               <div className="flex items-center gap-3">
                 <div className="p-3 rounded-xl bg-[#261E35] text-[#FBBF24] border border-[#FBBF24]/30 shrink-0">
                   <MapPin className="w-5 h-5" />
@@ -318,7 +318,7 @@ export const Contact: React.FC = () => {
 
           {/* Right Column: Interactive Contact Form */}
           <div className="lg:col-span-7">
-            <div className="bg-[#1A1724]/80 p-8 rounded-3xl border border-[#261E35] relative">
+            <div className="bg-[#1A1724]/80 p-5 sm:p-8 rounded-3xl border border-[#261E35] relative">
               <h3 className="text-xl font-bold text-[#F8FAFC] mb-2">
                 <ScrambleDecodeText text="Send a Message" />
               </h3>
