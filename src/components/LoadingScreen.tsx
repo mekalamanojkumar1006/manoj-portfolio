@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EASE_OUT_EXPO } from '../utils/motion';
 
@@ -8,19 +8,34 @@ interface LoadingScreenProps {
 }
 
 export const LoadingScreen: React.FC<LoadingScreenProps> = ({ isLoading, onDismiss }) => {
+  useEffect(() => {
+    if (!isLoading || !onDismiss) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        onDismiss();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isLoading, onDismiss]);
+
   return (
     <AnimatePresence>
       {isLoading && (
-        <motion.div
+        <motion.button
+          type="button"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
           onClick={onDismiss}
-          role="status"
-          aria-label="Loading portfolio"
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0D0B12]"
+          aria-label="Skip intro loading screen"
+          className="fixed inset-0 z-50 w-full h-full flex flex-col items-center justify-center bg-[#0D0B12] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF6B4A]"
         >
-          <div className="relative flex items-center justify-center">
+          <span role="status" className="sr-only">
+            Loading Mekala Manoj Kumar portfolio
+          </span>
+
+          <div className="relative flex items-center justify-center pointer-events-none">
             {/* Spinning ambient rings with Coral & Warm Amber */}
             <motion.div
               animate={{ rotate: 360 }}
@@ -43,16 +58,16 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ isLoading, onDismi
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: EASE_OUT_EXPO, delay: 0.08 }}
-            className="mt-8 text-center"
+            className="mt-8 text-center pointer-events-none"
           >
             <p className="text-xs tracking-widest text-[#FBBF24] font-mono uppercase font-semibold">
               Initializing 3D Workspace
             </p>
-            <p className="text-xs text-[#F8FAFC]/65 mt-1 font-mono">
+            <p className="text-xs text-[#F8FAFC]/75 mt-1 font-mono">
               Mekala Manoj Kumar Portfolio
             </p>
           </motion.div>
-        </motion.div>
+        </motion.button>
       )}
     </AnimatePresence>
   );

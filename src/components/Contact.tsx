@@ -355,7 +355,7 @@ export const Contact: React.FC = () => {
                         if (errors.name) setErrors({ ...errors, name: undefined });
                       }}
                       placeholder="Your Name"
-                      className={`w-full px-4 py-2.5 rounded-xl text-sm bg-[#0D0B12] border text-[#F8FAFC] placeholder-slate-500 focus:outline-none transition-colors ${
+                      className={`w-full px-4 py-2.5 rounded-xl text-sm bg-[#0D0B12] border text-[#F8FAFC] placeholder-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]/45 transition-colors ${
                         errors.name
                           ? 'border-[#FF6B4A] focus:border-[#FF6B4A]'
                           : 'border-[#261E35] focus:border-[#FF6B4A]'
@@ -383,7 +383,7 @@ export const Contact: React.FC = () => {
                         if (errors.email) setErrors({ ...errors, email: undefined });
                       }}
                       placeholder="Your Email"
-                      className={`w-full px-4 py-2.5 rounded-xl text-sm bg-[#0D0B12] border text-[#F8FAFC] placeholder-slate-500 focus:outline-none transition-colors ${
+                      className={`w-full px-4 py-2.5 rounded-xl text-sm bg-[#0D0B12] border text-[#F8FAFC] placeholder-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]/45 transition-colors ${
                         errors.email
                           ? 'border-[#FF6B4A] focus:border-[#FF6B4A]'
                           : 'border-[#261E35] focus:border-[#FF6B4A]'
@@ -408,7 +408,7 @@ export const Contact: React.FC = () => {
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     placeholder="Project Inquiry / Job Opportunity"
-                    className="w-full px-4 py-2.5 rounded-xl text-sm bg-[#0D0B12] border border-[#261E35] focus:border-[#FF6B4A] text-[#F8FAFC] placeholder-slate-500 focus:outline-none transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl text-sm bg-[#0D0B12] border border-[#261E35] focus:border-[#FF6B4A] text-[#F8FAFC] placeholder-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]/45 transition-colors"
                   />
                 </div>
 
@@ -427,7 +427,7 @@ export const Contact: React.FC = () => {
                       if (errors.message) setErrors({ ...errors, message: undefined });
                     }}
                     placeholder="Hello Manoj, I'd like to discuss..."
-                    className={`w-full px-4 py-2.5 rounded-xl text-sm bg-[#0D0B12] border text-[#F8FAFC] placeholder-slate-500 focus:outline-none transition-colors resize-none ${
+                    className={`w-full px-4 py-2.5 rounded-xl text-sm bg-[#0D0B12] border text-[#F8FAFC] placeholder-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]/45 transition-colors resize-none ${
                       errors.message
                         ? 'border-[#FF6B4A] focus:border-[#FF6B4A]'
                         : 'border-[#261E35] focus:border-[#FF6B4A]'

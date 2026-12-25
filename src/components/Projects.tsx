@@ -29,6 +29,7 @@ import {
 } from './text-animations';
 import { useGitHubProjects } from '../hooks/useGitHubProjects';
 import { useToast } from '../context/ToastContext';
+import { isSafeHttpUrl } from '../services/githubSync';
 
 const CATEGORIES = [
   'All',
@@ -208,7 +209,7 @@ export const Projects: React.FC = () => {
                     type="checkbox"
                     checked={settings.excludeForks}
                     onChange={(e) => updateSettings({ excludeForks: e.target.checked })}
-                    className="accent-[#FF6B4A]"
+                    className="accent-[#FF6B4A] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
                   />
                   <span>Exclude forks</span>
                 </label>
@@ -217,7 +218,7 @@ export const Projects: React.FC = () => {
                     type="checkbox"
                     checked={settings.excludeArchived}
                     onChange={(e) => updateSettings({ excludeArchived: e.target.checked })}
-                    className="accent-[#FF6B4A]"
+                    className="accent-[#FF6B4A] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
                   />
                   <span>Exclude archived</span>
                 </label>
@@ -226,7 +227,7 @@ export const Projects: React.FC = () => {
                     type="checkbox"
                     checked={settings.excludeEmpty}
                     onChange={(e) => updateSettings({ excludeEmpty: e.target.checked })}
-                    className="accent-[#FF6B4A]"
+                    className="accent-[#FF6B4A] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
                   />
                   <span>Exclude empty repos</span>
                 </label>
@@ -235,7 +236,7 @@ export const Projects: React.FC = () => {
               <button
                 type="button"
                 onClick={resetOverrides}
-                className="text-[11px] font-mono text-[#FBBF24] hover:text-[#FF6B4A] transition-colors cursor-pointer"
+                className="text-[11px] font-mono text-[#FBBF24] hover:text-[#FF6B4A] rounded px-1.5 py-0.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
               >
                 Reset local overrides
               </button>
@@ -249,7 +250,7 @@ export const Projects: React.FC = () => {
                     key={proj.id}
                     className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#0D0B12] border border-[#261E35]"
                   >
-                    <span className={`truncate font-mono text-[11px] ${isHidden ? 'text-[#F8FAFC]/40 line-through' : 'text-[#F8FAFC]/85'}`}>
+                    <span className={`truncate font-mono text-[11px] ${isHidden ? 'text-[#F8FAFC]/65 line-through' : 'text-[#F8FAFC]/90'}`}>
                       {proj.title}
                     </span>
                     <div className="flex items-center gap-1 shrink-0">
@@ -258,8 +259,8 @@ export const Projects: React.FC = () => {
                         onClick={() => toggleFeatured(proj)}
                         title={proj.featured ? 'Remove Featured' : 'Mark Featured'}
                         aria-label={`Toggle featured for ${proj.title}`}
-                        className={`p-1 rounded transition-colors cursor-pointer ${
-                          proj.featured ? 'text-[#FBBF24]' : 'text-[#F8FAFC]/35 hover:text-[#FBBF24]'
+                        className={`p-1 rounded transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] ${
+                          proj.featured ? 'text-[#FBBF24]' : 'text-[#F8FAFC]/60 hover:text-[#FBBF24]'
                         }`}
                       >
                         <Star className="w-3.5 h-3.5" fill={proj.featured ? 'currentColor' : 'none'} />
@@ -269,8 +270,8 @@ export const Projects: React.FC = () => {
                         onClick={() => toggleHidden(proj.id)}
                         title={isHidden ? 'Show Project' : 'Hide Project'}
                         aria-label={`${isHidden ? 'Show' : 'Hide'} ${proj.title}`}
-                        className={`p-1 rounded transition-colors cursor-pointer ${
-                          isHidden ? 'text-[#FF6B4A]' : 'text-[#F8FAFC]/60 hover:text-[#FF6B4A]'
+                        className={`p-1 rounded transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A] ${
+                          isHidden ? 'text-[#FF6B4A]' : 'text-[#F8FAFC]/75 hover:text-[#FF6B4A]'
                         }`}
                       >
                         {isHidden ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -281,7 +282,7 @@ export const Projects: React.FC = () => {
               })}
             </div>
 
-            <p className="text-[11px] text-[#F8FAFC]/50">
+            <p className="text-[11px] text-[#F8FAFC]/70">
               Visibility, featured choices, and GitHub cache persist in your browser&apos;s localStorage without overwriting curated repository entries.
             </p>
           </div>
@@ -330,7 +331,7 @@ export const Projects: React.FC = () => {
               placeholder="Search tech or title..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-9 py-2 rounded-xl text-xs sm:text-sm bg-[#1A1724] border border-[#261E35] focus:border-[#FF6B4A] text-[#F8FAFC] placeholder-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]/40 transition-colors"
+              className="w-full pl-9 pr-9 py-2 rounded-xl text-xs sm:text-sm bg-[#1A1724] border border-[#261E35] focus:border-[#FF6B4A] text-[#F8FAFC] placeholder-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]/40 transition-colors"
             />
             {searchQuery && (
               <button
@@ -407,16 +408,24 @@ export const Projects: React.FC = () => {
                   </div>
 
                   {/* Optional Custom Project Preview Image */}
-                  {project.imageUrl && (
-                    <div className="mb-3 rounded-xl overflow-hidden border border-[#261E35] bg-[#0D0B12] h-36">
-                      <img
-                        src={project.imageUrl}
-                        alt={project.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  )}
+                  {(() => {
+                    const safeImg = project.imageUrl?.startsWith('/')
+                      ? project.imageUrl
+                      : isSafeHttpUrl(project.imageUrl);
+                    return safeImg ? (
+                      <div className="mb-3 rounded-xl overflow-hidden border border-[#261E35] bg-[#0D0B12] aspect-16/10">
+                        <img
+                          src={safeImg}
+                          alt={project.title}
+                          width={640}
+                          height={400}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : null;
+                  })()}
 
                   {/* Title */}
                   <h3 className="text-lg font-bold text-[#F8FAFC] group-hover:text-[#FF6B4A] transition-colors mb-2 min-h-13 line-clamp-2">
@@ -424,11 +433,11 @@ export const Projects: React.FC = () => {
                   </h3>
 
                   {/* Description (curated or real GitHub description — never fabricated) */}
-                  <p className="text-xs sm:text-sm text-[#F8FAFC]/75 leading-relaxed mb-4 flex-1">
+                  <p className="text-xs sm:text-sm text-[#F8FAFC]/80 leading-relaxed mb-4 flex-1">
                     {project.description ? (
                       <ScrollRevealText text={project.description} />
                     ) : (
-                      <span className="italic text-[#F8FAFC]/45">
+                      <span className="italic text-[#F8FAFC]/70">
                         No repository description provided on GitHub.
                       </span>
                     )}
@@ -447,7 +456,7 @@ export const Projects: React.FC = () => {
                   </div>
 
                   {updatedLabel && (
-                    <div className="flex items-center justify-between text-[10px] font-mono text-[#F8FAFC]/50 pb-2">
+                    <div className="flex items-center justify-between text-[10px] font-mono text-[#F8FAFC]/70 pb-2">
                       <span>Updated {updatedLabel}</span>
                       {project.licenseName && <span>{project.licenseName}</span>}
                     </div>

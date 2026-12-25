@@ -153,7 +153,7 @@ export const StrikeReplaceText: React.FC<{
           setReplayCount((c) => c + 1);
         }
       }}
-      className={`inline-flex items-center align-middle overflow-hidden whitespace-nowrap ${className}`}
+      className={`inline-flex max-w-full flex-wrap sm:flex-nowrap items-center align-middle overflow-hidden sm:whitespace-nowrap wrap-break-word ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         {phase !== 'to' ? (
@@ -163,7 +163,7 @@ export const StrikeReplaceText: React.FC<{
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
-            className="relative inline-block text-[#F8FAFC]/70"
+            className="relative inline-block max-w-full text-[#F8FAFC]/75"
           >
             <span>{fromText}</span>
             <motion.span
@@ -181,7 +181,7 @@ export const StrikeReplaceText: React.FC<{
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-            className="inline-block text-[#FBBF24] font-semibold"
+            className="inline-block max-w-full text-[#FBBF24] font-semibold"
           >
             {toText}
           </motion.span>

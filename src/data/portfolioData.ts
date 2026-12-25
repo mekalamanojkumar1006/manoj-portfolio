@@ -24,7 +24,7 @@ export const SOCIAL_LINKS: SocialLinks = {
   email: "mekalamanojkumar6@gmail.com",
   phone: "+91 9177468591",
   github: "https://github.com/mekalamanojkumar1006",
-  linkedin: "https://www.linkedin.com/in/manoj-kumar-mekala",
+  linkedin: "https://www.linkedin.com/in/manoj-kumar-mekala/",
   location: "Andhra Pradesh, India"
 };
 

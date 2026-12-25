@@ -131,10 +131,10 @@ export const OutlineToFillText: React.FC<{
   }
 
   return (
-    <span ref={ref} className={`relative inline-block ${className}`}>
+    <span ref={ref} className={`relative inline-block max-w-full wrap-break-word ${className}`}>
       <span
         aria-hidden="true"
-        className="inline-block"
+        className="inline-block max-w-full whitespace-normal wrap-break-word"
         style={{
           color: 'transparent',
           WebkitTextStroke: `1.25px ${strokeColor}`,
@@ -143,7 +143,7 @@ export const OutlineToFillText: React.FC<{
         {text}
       </span>
       <motion.span
-        className="absolute inset-0 inline-block overflow-hidden whitespace-nowrap"
+        className="absolute inset-0 inline-block max-w-full overflow-hidden whitespace-normal wrap-break-word"
         style={{ color: fillColor }}
         initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
         animate={
