@@ -9,6 +9,30 @@
   },
   "repositories": [
     {
+      "id": 1501800278,
+      "name": "gee-satellite-project",
+      "full_name": "mekalamanojkumar1006/gee-satellite-project",
+      "description": null,
+      "html_url": "https://github.com/mekalamanojkumar1006/gee-satellite-project",
+      "homepage": null,
+      "language": "JavaScript",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "archived": false,
+      "visibility": "public",
+      "size": 51,
+      "created_at": "2026-12-18T09:11:11Z",
+      "updated_at": "2026-12-28T10:23:35Z",
+      "pushed_at": "2026-12-28T10:23:31Z",
+      "default_branch": "main",
+      "license": null,
+      "owner": {
+        "login": "mekalamanojkumar1006"
+      }
+    },
+    {
       "id": 1501724707,
       "name": "nightowl-ai",
       "full_name": "mekalamanojkumar1006/nightowl-ai",
@@ -33,30 +57,6 @@
       }
     },
     {
-      "id": 1501800278,
-      "name": "gee-satellite-project",
-      "full_name": "mekalamanojkumar1006/gee-satellite-project",
-      "description": null,
-      "html_url": "https://github.com/mekalamanojkumar1006/gee-satellite-project",
-      "homepage": null,
-      "language": null,
-      "topics": [],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "fork": false,
-      "archived": false,
-      "visibility": "public",
-      "size": 9,
-      "created_at": "2026-12-18T09:11:11Z",
-      "updated_at": "2026-12-18T09:11:13Z",
-      "pushed_at": "2026-12-18T09:14:42Z",
-      "default_branch": "main",
-      "license": null,
-      "owner": {
-        "login": "mekalamanojkumar1006"
-      }
-    },
-    {
       "id": 1488160173,
       "name": "manoj-portfolio",
       "full_name": "mekalamanojkumar1006/manoj-portfolio",
@@ -70,10 +70,10 @@
       "fork": false,
       "archived": false,
       "visibility": "public",
-      "size": 5932,
+      "size": 5933,
       "created_at": "2026-12-08T08:19:13Z",
       "updated_at": "2026-12-08T08:22:21Z",
-      "pushed_at": "2026-12-27T21:40:46Z",
+      "pushed_at": "2026-12-28T03:52:43Z",
       "default_branch": "main",
       "license": null,
       "owner": {
@@ -541,11 +541,11 @@
       "missingSince": "2026-12-25T22:18:23.819Z"
     }
   ],
-  "generatedAt": "2026-12-28T03:52:42.767Z",
+  "generatedAt": "2026-12-28T15:05:11.709Z",
   "stats": {
     "totalRepositories": 21,
     "addedCount": 0,
-    "updatedCount": 1,
+    "updatedCount": 2,
     "renamedCount": 0,
     "missingCount": 1,
     "rateLimitRemaining": 4999
@@ -553,6 +553,7 @@
   "lastChanges": {
     "addedRepoIds": [],
     "updatedRepoIds": [
+      1501800278,
       1488160173
     ],
     "renamedRepos": [],
