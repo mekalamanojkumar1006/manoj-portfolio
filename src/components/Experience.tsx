@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Briefcase, Building, Award, GraduationCap, ChevronDown, ChevronUp } from 'lucide-react';
+import { Briefcase, Building, Award, GraduationCap, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
 import { EXPERIENCE_ITEMS } from '../data/portfolioData';
 import { TiltCard3D } from './TiltCard3D';
 import { EASE_IN_OUT_CUBIC, EASE_OUT_EXPO, cappedStagger } from '../utils/motion';
+import { isSafeHttpUrl } from '../services/githubSync';
 import {
   SplitFlapText,
   MaskRiseText,
@@ -175,6 +176,23 @@ export const Experience: React.FC = () => {
                                 </span>
                               ))}
                             </div>
+
+                            {(() => {
+                              const safeCertUrl = isSafeHttpUrl(item.certificateUrl);
+                              return safeCertUrl ? (
+                                <div className="mt-3 pt-3 border-t border-[#261E35]/80">
+                                  <a
+                                    href={safeCertUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bg-[#261E35] hover:bg-[#FF6B4A]/20 border border-[#F59E0B]/30 hover:border-[#FF6B4A] text-xs font-mono text-[#FBBF24] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
+                                  >
+                                    <ExternalLink className="w-3.5 h-3.5 text-[#FF6B4A]" />
+                                    <span>View Certificate Post</span>
+                                  </a>
+                                </div>
+                              ) : null;
+                            })()}
                           </TiltCard3D>
                         </div>
                       </motion.div>

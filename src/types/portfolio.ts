@@ -12,6 +12,7 @@ export interface Project {
   techStack: string[];
   githubUrl: string;
   liveUrl?: string;
+  videoUrl?: string;
   imageUrl?: string;
   featured?: boolean;
   /** Optional GitHub sync metadata preserved separately from curated copy */
@@ -46,6 +47,7 @@ export interface ExperienceItem {
   type: 'internship' | 'hackathon' | 'education';
   description: string[];
   tags: string[];
+  certificateUrl?: string;
 }
 
 export interface Certification {

@@ -29,7 +29,21 @@
     "r-data-analyst-repo": "r-data-analyst-internship",
     "android-practice-projects": "android_practice_plr"
   },
-  "hiddenRepoIds": [],
+  "hiddenRepoIds": [1374031569],
   "featuredRepoIds": [],
-  "manualOverrides": {}
+  "manualOverrides": {
+    "1501724707": {
+      "title": "NightOwl AI",
+      "category": "AI & ML",
+      "description": "Overnight developer-assistant prototype powered by Omega and Tirion that coordinates multi-stage developer workflows, persists execution checkpoints, and recovers safely after interruption.",
+      "techStack": ["JavaScript", "AI Agents", "Workflow Automation", "Checkpoint Recovery"],
+      "videoUrl": "https://lnkd.in/p/dmvqHsyx"
+    },
+    "1501800278": {
+      "title": "TerraView – GEE Satellite Imagery",
+      "category": "Data & Optimization",
+      "description": "Full-stack Earth observation and satellite imagery retrieval app integrating Leaflet maps with the Google Earth Engine Python API for Sentinel-2 and Landsat 8 scene discovery.",
+      "techStack": ["Python", "Google Earth Engine", "Leaflet", "Remote Sensing"]
+    }
+  }
 }

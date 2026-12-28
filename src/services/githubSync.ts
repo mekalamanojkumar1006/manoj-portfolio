@@ -69,6 +69,7 @@ export interface TrackedManualOverride {
   featured?: boolean;
   techStack?: string[];
   liveUrl?: string;
+  videoUrl?: string;
   category?: ProjectCategory;
 }
 
@@ -440,6 +441,7 @@ export function mergePortfolioProjects(
         imageUrl: trackedOverride?.imageUrl ?? curated.imageUrl,
         techStack: trackedOverride?.techStack ?? curated.techStack,
         liveUrl: trackedOverride?.liveUrl ?? curated.liveUrl,
+        videoUrl: isSafeHttpUrl(trackedOverride?.videoUrl ?? curated.videoUrl),
         featured: effectiveFeatured,
         githubRepoId: mappedRepoId ?? curated.githubRepoId,
         isCurated: true,
@@ -474,6 +476,7 @@ export function mergePortfolioProjects(
           ? isSafeHttpUrl(matchedRepo.html_url) ?? curated.githubUrl
           : curated.githubUrl,
       liveUrl: trackedOverride?.liveUrl ?? curated.liveUrl ?? safeDemoUrl,
+      videoUrl: isSafeHttpUrl(trackedOverride?.videoUrl ?? curated.videoUrl),
       featured: effectiveFeatured,
       githubRepoId: matchedRepo.id,
       repoName: matchedRepo.name,
@@ -535,6 +538,7 @@ export function mergePortfolioProjects(
       techStack: trackedOverride?.techStack ?? techList,
       githubUrl: isSafeHttpUrl(repo.html_url) ?? `https://github.com/${repo.full_name}`,
       liveUrl: trackedOverride?.liveUrl ?? isSafeHttpUrl(repo.homepage),
+      videoUrl: isSafeHttpUrl(trackedOverride?.videoUrl),
       featured: effectiveFeatured,
       githubRepoId: repo.id,
       repoName: repo.name,
@@ -572,6 +576,7 @@ export function mergePortfolioProjects(
       techStack: trackedOverride?.techStack ?? [],
       githubUrl: isSafeHttpUrl(missing.html_url) ?? `https://github.com/${missing.full_name}`,
       liveUrl: trackedOverride?.liveUrl ?? isSafeHttpUrl(missing.homepage),
+      videoUrl: isSafeHttpUrl(trackedOverride?.videoUrl),
       featured: overrides.featuredOverrides[id] ?? trackedOverride?.featured ?? false,
       githubRepoId: missing.id,
       repoName: missing.name,

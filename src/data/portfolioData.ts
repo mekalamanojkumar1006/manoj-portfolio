@@ -84,7 +84,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       "Conducted statistical data exploration and hypothesis evaluations using R programming.",
       "Engineered data visualization pipelines and structured analytical reports on target datasets."
     ],
-    tags: ["R Programming", "Statistical Analysis", "Data Visualization", "Virtual Internship"]
+    tags: ["R Programming", "Statistical Analysis", "Data Visualization", "Virtual Internship"],
+    certificateUrl: "https://lnkd.in/p/dGg-zUzp"
   },
   {
     id: "cognifyz-intern-2026",
@@ -97,7 +98,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       "Identified trends, distributions, and outliers using Python data science libraries (Pandas, NumPy).",
       "Created analytical charts and presented key data-driven findings for operational insights."
     ],
-    tags: ["Python", "Pandas", "NumPy", "EDA", "Data Insights"]
+    tags: ["Python", "Pandas", "NumPy", "EDA", "Data Insights"],
+    certificateUrl: "https://lnkd.in/p/dKYx_8Qz"
   },
   {
     id: "sih-hackathon",
@@ -133,6 +135,7 @@ export const PROJECTS: Project[] = [
     description: "An AI-powered civic assistant platform designed to streamline citizen grievances and government scheme assistance through intelligent natural language processing.",
     techStack: ["Python", "AI / NLP", "React", "Node.js", "REST APIs"],
     githubUrl: "https://github.com/mekalamanojkumar1006/civicsaarthi-ai",
+    liveUrl: "https://civicsaarthi-ai.onrender.com",
     featured: true
   },
   {
@@ -151,6 +154,7 @@ export const PROJECTS: Project[] = [
     description: "Supply chain route optimization and real-time logistics tracking engine engineered to compute efficient delivery paths and track fleet statuses.",
     techStack: ["Python", "Optimization Algorithms", "React", "Node.js", "Express"],
     githubUrl: "https://github.com/mekalamanojkumar1006/Supply-Chain-Route-optimization-and-Real-Time-logistics-Tracker-ROUTECJ",
+    videoUrl: "https://lnkd.in/p/drJMinfy",
     featured: true
   },
   {
@@ -160,6 +164,7 @@ export const PROJECTS: Project[] = [
     description: "Computational exploration of molecular docking and combinatorial optimization problems using simulated quantum annealing principles.",
     techStack: ["Python", "NumPy", "Quantum Computing Concepts", "Data Science"],
     githubUrl: "https://github.com/mekalamanojkumar1006/Quantum-Annealing-Drug-Discovery",
+    liveUrl: "https://quantum-annealing-drug-discovery.onrender.com/",
     featured: true
   },
   {

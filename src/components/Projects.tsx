@@ -4,6 +4,7 @@ import {
   FolderGit2,
   Github,
   ExternalLink,
+  Video,
   Search,
   X,
   RotateCcw,
@@ -465,17 +466,29 @@ export const Projects: React.FC = () => {
 
                 {/* Actions: Always perfectly pinned to bottom in a straight row */}
                 <div className="pt-2 border-t border-[#261E35] mt-auto">
-                  <div className="flex items-center gap-2 w-full">
+                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full">
                     {/* Secondary Action: #1A1724 with #F8FAFC text */}
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full py-2.5 px-3 rounded-xl bg-[#1A1724] hover:bg-[#261E35] border border-[#261E35] hover:border-[#FF6B4A] text-xs font-mono text-[#F8FAFC] hover:text-[#FF6B4A] flex items-center justify-center gap-2 transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
+                      className="flex-1 min-w-32 py-2.5 px-3 rounded-xl bg-[#1A1724] hover:bg-[#261E35] border border-[#261E35] hover:border-[#FF6B4A] text-xs font-mono text-[#F8FAFC] hover:text-[#FF6B4A] flex items-center justify-center gap-2 transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
                     >
                       <Github className="w-4 h-4 text-[#FF6B4A]" />
                       <SquiggleUnderlineText text="Source Code" strokeColor="#FF6B4A" />
                     </a>
+
+                    {project.videoUrl && isSafeHttpUrl(project.videoUrl) && (
+                      <a
+                        href={isSafeHttpUrl(project.videoUrl)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="py-2.5 px-3 rounded-xl bg-[#261E35] hover:bg-[#FF6B4A]/20 border border-[#F59E0B]/30 hover:border-[#FF6B4A] text-[#FBBF24] font-bold text-xs font-mono flex items-center justify-center gap-1.5 transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B4A]"
+                      >
+                        <Video className="w-3.5 h-3.5 text-[#FF6B4A]" />
+                        <span>Video</span>
+                      </a>
+                    )}
 
                     {project.liveUrl && (
                       <a
